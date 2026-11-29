@@ -77,6 +77,8 @@ Tavlans kolumner är GitHub-etiketter på ärendet i `cllp/lifehub.app` (`functi
   sätta `pagar` när du börjar före PR:en, och att stänga först när CP eller QA har provat.
   **Skriv `Refs #123` i PR:en, inte `Closes #123`.** GitHub stänger ärendet vid mergen med `Closes`, och då hoppar det över Färdig för test direkt till Klar,
   innan någon har provat.
+  **Gör PR:en bara en del av ärendet, skriv `Del av #123`.** Då flyttar tavlan ärendet till Pågår också när PR:en mergas, aldrig till Färdig för test.
+  Händelsen 2026-11-29: PR 1001 gjorde punkt 1 av sju i `cllp/lifehub.app` 1000 med `Refs`, och kortet bad CP prova något där nästan allt återstod.
 - Lägesetiketten säger var arbetet står. Köetiketten (`vantar-claude`, `vantar-grok`, `vantar-cp`, ramverkets regel 15) säger vems tur det är. Båda gäller,
   och de ersätter inte varandra.
 
