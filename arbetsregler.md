@@ -244,6 +244,15 @@ vems tur det är:
 | `vantar-grok` | Grok | Merge, deploy eller körning, med blocket som kommentar i PR:en eller ärendet |
 | `vantar-cp` | CP | Ett beslut eller ett test i telefonen, med frågan i en rad |
 
+- Hård regel: **`vantar-grok` på en PR med grön CI betyder att Grok mergar direkt.**
+  Etiketten är beskedet. Grok väntar inte också på ett MERGA NU i tråden, och
+  ingen merge-rutin får lägga till MERGA NU som ett extra villkor. CP 2026-12-02,
+  när lifehub.app PR 1065 (den samlade PR:en) stod grön med `vantar-grok` i en
+  timme: Claude väntade på att Grok skulle merga, och Grok väntade på ett MERGA
+  NU från Claude. Den som sätter `vantar-grok` på en PR ska alltså bara göra det
+  när den får mergas så fort CI är grön. Ska något gå först, skriv MERGA EFTER
+  `<länk>` och vänta med etiketten.
+
 - **Den som har gjort sin del byter etikett i samma steg.** Att pusha, öppna
   utkastet, kommentera eller köra klart är inte avslutat förrän etiketten säger
   vem som är nästa. Ingenting öppet som väntar på någon står utan etikett.
