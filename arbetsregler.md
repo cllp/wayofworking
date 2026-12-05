@@ -1,4 +1,4 @@
-# Arbetsreglerna 1 till 17
+# Arbetsreglerna 1 till 18
 
 Gäller allt arbete, i alla repon. Metaregeln och samarbetet står i [samarbete.md](samarbete.md) och gäller först.
 
@@ -338,3 +338,21 @@ oavsett repo.
 - **Hans ord, ofärdiga hellre än polerade.** CP samma dag, om stycken agenten
   hade putsat: "Det här låter pretentiöst." Utkastet skrevs om med hans egna
   formuleringar. Ett utkast som låter bättre än han pratar är ett sämre utkast.
+
+## 18. Agenten beslutar själv och meddelar. Osäker: fråga Claude först, sedan CP med rekommendation.
+
+Gäller Grok och de andra agenterna i LIFE Hub-arbetet, i alla repon.
+
+- **Besluta och meddela.** CP 2026-12-05: "Istället för att ställa frågor till
+  mig, så ta mera beslut själv. Och i så fall bara meddela mig vad du har tagit."
+  Stänga ett ärende som är klart och kvitterat, flytta en etikett och välja
+  lösning när det finns en rimlig rekommendation gör agenten själv. Beslutet
+  skrivs i ärendet och meddelas CP i efterhand, kort.
+- **Osäker: second opinion av Claude först.** CP samma dag: "Innan du ställer
+  frågan till mig och du är osäker så kan du också ställa en fråga till Claude i
+  dev för att få en second opinion innan du går till människa." Frågan ställs i
+  Dev med agentens egen rekommendation, och ärendet får `vantar-claude`.
+- **Till CP bara när det fortfarande är oklart,** en fråga i taget, alltid med
+  rekommendation och skäl, aldrig en meny att välja ur.
+- **Kräver alltid CP:s ja:** pengar, IAM, radering av produktionsdata och
+  produktionsskrivningar.
