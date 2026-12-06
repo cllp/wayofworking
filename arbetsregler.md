@@ -357,3 +357,29 @@ för att ställa frågor till mig, så ta mera beslut själv." Ordningen när en
 
 Kräver alltid CP:s ja före utförande: pengar, IAM, radering av produktionsdata
 och produktionsskrivningar.
+
+## 19. Utveckla, inte deploya. Deploy två gånger om dagen, aldrig per PR.
+
+CP 2026-12-06, efter en eftermiddag där en deploy tog tre timmar: "Vi skall
+utveckla och inte deploya", "Varför deployar vi hela tiden? VI skall utveckla"
+och "VI KOMMER INGEN FUCKING VART". Regeln fanns redan sedan 2026-11-22
+(`utveckling.md`, avsnittet om deploy två gånger om dagen), efter samma klagan:
+"Du sitter och väntar på att saker skall ut och rullar tummarna istället för
+att jobba vidare." Den följdes inte. Claude skrev ett block per PR med "merga,
+sedan deploy", och Grok gjorde det den blev ombedd. Mätt samma dag:
+deployen 47655272445 stod 43 minuter i kö till Mac-körarna innan den började,
+tog sedan två timmar hubb för hubb, och under tiden stod PR:arnas prov i kö.
+Claude följde deployen i stället för att bygga.
+
+**Regeln:**
+- **Deploy bara efter genomgången 08.15 och 22.00**, med allt som ligger på main.
+  Mellan dem mergas gröna PR:ar som vanligt, men ingenting deployas.
+- **Ett block till Grok säger aldrig "deploya".** Det säger "merga när CI är
+  grön". Deployen är omgångens, inte PR:ens.
+- **Undantaget är ett fel som gör skada live nu.** Det går direkt, ensamt, och
+  skälet skrivs i körningen.
+- **Ingen agent väntar på en deploy.** Den som har lämnat över bygger vidare.
+  Läget läses ur kvittensen efter omgången, inte genom att följa körningen.
+- **Regeln är en spärr, inte bara en text:** knappen Deploy alla hubbar vägrar
+  utanför omgångarna om den inte får ett skäl (cllp/lifehub.app). En regel som
+  bara står här glömdes bort efter två veckor.
