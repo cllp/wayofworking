@@ -383,3 +383,41 @@ Claude följde deployen i stället för att bygga.
 - **Regeln är en spärr, inte bara en text:** knappen Deploy alla hubbar vägrar
   utanför omgångarna om den inte får ett skäl (cllp/lifehub.app). En regel som
   bara står här glömdes bort efter två veckor.
+
+## 20. Lead Architect äger backloggen, inte bara samtalet.
+
+CP 2026-12-07, natten: "Kolla gamla issues. 765, t ex. Finns massa saker som du
+glömt", "Gå igenom alla ärenden och städa där. Massor av saker ligger som ny",
+"Poängen är att ärenden ligger och ruttnar. Du glömmer att kolla issues. Du tar
+bara de sakerna vi pratar om utan att veta av backloggen. Du tappar din roll som
+Lead Architect" och "Skriv in det i minnet. Du måste upp på hästen här."
+
+Mätt samma natt: 133 öppna ärenden i `lifehub.app`, `ops-framework` och
+`lifehub.identity`, och 59 av dem utan lägesetikett, alltså på Ny. I
+`cllp/lifehub.app` 765 hade CP sagt "Kör OpenRouteService" den 16 november, och
+verktygen för kartor och rutter skulle byggas mot en falsk tjänst i väntan på
+nyckeln. Tre veckor senare fanns inte en rad av dem. Claude hade under tiden
+byggt det som togs upp i samtalet, natt efter natt, och aldrig läst backloggen.
+
+Ett beslut som inte byggs är värre än inget beslut: CP tror att det är på väg,
+och ingen säger att det inte är det.
+
+**Regeln:**
+- **Claude äger backloggen i alla repon**, inte bara det som sägs i samtalet.
+  Det samtalet tar upp vägs mot backloggen, aldrig i stället för den.
+- **Varje pass börjar med backloggen:** alla öppna ärenden, med läge och
+  köetikett, i varje repo regel 15 räknar upp. En sökning utan träff är inte
+  ett svar förrän du vet vilka repon du sökte i (regel 3).
+- **Beslutat men inte byggt går först.** Ett ärende där CP sagt kör och där
+  inget byggts tas före nytt arbete, eller så står det i ärendet varför inte
+  och när.
+- **Läget ska stämma.** Påbörjat arbete är Pågår, mergat och ute är Färdig för
+  test, och det som är klart med belägg stängs. Ett ärende ur Ny flyttas till
+  Att göra bara med CP (`utveckling.md`), och därför läggs förslaget fram vid
+  genomgången, med en rad om varför.
+- **Genomgången 08.15 och 22.00 börjar med backloggens läge:** det som är
+  beslutat men inte byggt, det som inte rört sig på en vecka och förslagen ur
+  Ny. Inte bara det som blev klart sedan sist.
+- **Regeln ska bli en spärr, inte bara en text** (samma lärdom som regel 19):
+  backloggens läge räknas av ett skript och står i Dev före varje genomgång.
+  Till dess är det Claudes uppgift att räkna det för hand.
