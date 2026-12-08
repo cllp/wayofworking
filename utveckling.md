@@ -268,9 +268,31 @@ tjänstekonto och en hemlighet, #807; en GitHub Environment, #191; en IAM-roll, 
 Frågorna stod dessutom i chatten med Claude, i PR-kommentarer och i ärenden, och ingen av dem gav CP en notis. Han fick leta, och det han
 inte hittade blev liggande. Regeln skrevs först i `cllp/bolag-ops`, och det var fel repo: bolag-ops är CP:s bolag, inte apputvecklingen.
 
+**FRÅGOR GÅR I ALLRA SISTA HAND TILL CP. FÖRST GROK OCH MAC2023** (CP 2026-12-09 00.20: "Frågor går i allra sista hand till mig. Först
+använder du grok och 2023 för att lösa allt. Jag vill bara ha frågor jag absolut måste svara på. Skriv in det i wayofworking."). Samma
+natt, 23.55: "Mac 2023 är nu din främsta kollega. Du skall lägga alla uppdrag du frågar mig om först på honom. Vidare om deploy mm. Runners
+och annat kan han hjälpa till med." Och 00.00: "Stör mig inte med brus att jag skall göra." Och 00.05: "Om Mac inte svarar lägger vi det på grok".
+
+Händelsen: samma kväll fick CP tre prov i sin egen bank och telefon, en lista med beslut ur testsvepet och ett färdigt svar att klistra in till
+en annan agent, allt i chatten. Inget av det var en fråga bara han kunde svara på. Två av besluten kunde Claude fatta själv, och resten kunde
+mac2023 eller Grok ha tagit.
+
+Ordningen för allt som Claude inte kan göra själv:
+
+1. **Claude själv**, om det är ett val Claude kan försvara (samarbetet S1). Beslutet skrivs i ärendet med skälet.
+2. **mac2023**, det som kräver CP:s Mac eller Apple-hårdvara: Mac-appen, iOS-simulatorn och iPhone, Xcode, körarna på Macarna, lokala byggen
+   och deploy. Uppdraget är en kommentar i ärendet som börjar `TILL: mac2023`, med repo, gren och vad som räknas som klart.
+3. **Grok**, inloggning och konfiguration (tabellen nedan). Grok tar också det mac2023 inte har kvitterat inom en timme.
+4. **CP**, bara det som ingen av de tre kan göra eller avgöra: pengar, prioritering, vad användaren ska se, vad klart betyder, och det som
+   kräver hans person (hans telefon, hans bank, hans tvåstegsinloggning). En fråga till CP säger vilka av de tre som redan försökt och varför
+   det inte gick.
+
+Ett prov i CP:s egen telefon eller bank är inte en fråga. Det samlas i morgonrapporten, inte i chatten när det dyker upp.
+
 | Vad | Vem | Hur |
 |---|---|---|
 | Kod, prov, deploy, kvittens, och varje val Claude kan försvara själv | **Claude** | Görs. Ingen fråga (samarbetet S1) |
+| Mac-appen, iOS, Xcode, körarna på Macarna, lokala byggen, deploy när Claude inte når fram | **mac2023** | `TILL: mac2023` i ärendet. Inget svar inom en timme: samma uppdrag till Grok |
 | Inloggning och konfiguration: konsoler, nycklar, hemligheter, IAM, GitHub-inställningar (Environments, Secrets, branch-skydd), DNS, App Store Connect | **Grok** | Ett block i ärendet med kontrollsteg, etiketten `vantar-grok`. Aldrig CP |
 | Ett beslut bara CP kan fatta: pengar, prioritering, vad användaren ska se, vad klart betyder | **CP** | Se nedan |
 
