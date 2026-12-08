@@ -27,6 +27,21 @@ Filen är skriven mot `main` plus arbetsregel 20 (wayofworking PR 7), där Lead 
 - **Lead Architect (Claude) äger backloggen.** Inget står på Ny längre än till nästa genomgång (08.15 och 22.00).
 - **Ett besked om läget skrivs i PR:en eller ärendet, aldrig som en ny post i Inkorgen.** Inkorgen är för det som kommer in, inte för
   kvittenser.
+- **Grok provar, Claude stänger.** CP provar bara det som kräver hans telefon eller hans konto.
+
+## ⛔ Besluten 8 dec
+
+CP 2026-12-08 08.10: "Jag avgör inte ett skit. Du äger backlog och vill att du fixar det". Lead Architect tog därför de beslut utredningen
+pekade ut som CP:s, och de gäller i hela filen:
+
+| Fråga | Beslut |
+|---|---|
+| Vem stänger ett ärende i Färdig för test | Grok (QA) provar live och skriver utfallet i ärendet. Claude stänger med belägg. CP provar bara det som kräver hans telefon eller konto |
+| Vad `vantar-cp` betyder | Bara att CP måste göra något: ett beslut bara han kan fatta (produktens riktning, pengar, hemligheter, hans egen data) eller ett prov som kräver hans telefon eller konto. Ett vanligt prov är `vantar-grok` |
+| Vem tar bort `granskas` | Claude, vid genomgången |
+| Vem prioriterar | Claude ([arbetsregler.md](arbetsregler.md), regel 20). CP kan ändra ordningen när han vill |
+| Vem granskar Claudes egen kod | En oberoende agent och CI. Det Claude granskar åt andra agenter läser han rad för rad själv |
+| CP:s gamla inkorgsposter | Avstämningen stänger poster med länk till ett stängt ärende eller en mergad PR (cllp/lifehub.app PR 1199). Ingen massändring för hand |
 
 ## Ärendets lägen
 
@@ -62,9 +77,9 @@ stateDiagram-v2
 | **Ny** | Öppet, ingen lägesetikett | Ingen sätter det: ärendet är Ny när det skapas, av CP, en agent, appen (en post som blir ett ärende) eller kölarmet | Lead Architect ger det ett läge senast vid nästa genomgång: Att göra, Parkerad, Färdig för test om det redan är byggt, eller stängt med skälet i en kommentar (regel 20). Bär det `granskas` rör ingen det förrän etiketten är borta |
 | **Att göra** | `backlog` | Lead Architect vid triagen. CP kan ändra ordningen. I appen: Flytta till Att göra | Den agent som har tur tar det översta, sätter Pågår och skriver avsikt i Dev med ärendets länk |
 | **Pågår** | `pagar` | Agenten som börjar, innan första raden kod. Actionen Tavlan när en PR som nämner ärendet öppnas, och när en PR som skriver `Del av #N` mergas | Arbetet syns i en utkast-PR samma dag. När den sista PR:en mergas går ärendet till Färdig för test |
-| **Färdig för test** | `klar-for-test`, och `ej-ute` tills ändringen är ute i alla hubbar | Actionen Tavlan när en PR som nämner ärendet mergas (utan `Del av`). Efter deployen tar `scripts/leveranslage.mjs` bort `ej-ute`, sätter `vantar-cp` och skriver versionen per hubb i en kommentar | Någon provar live. Går det: ärendet stängs som slutfört med en rad om vad som provades. Faller det: tillbaka till Pågår med `vantar-claude` och vad som föll, i samma steg |
+| **Färdig för test** | `klar-for-test`, och `ej-ute` tills ändringen är ute i alla hubbar | Actionen Tavlan när en PR som nämner ärendet mergas (utan `Del av`). Efter deployen tar `scripts/leveranslage.mjs` bort `ej-ute`, sätter `vantar-grok` (i dag `vantar-cp`, ändras i koden) och skriver versionen per hubb i en kommentar | Grok provar live. Går det: ärendet stängs som slutfört med en rad om vad som provades. Faller det: tillbaka till Pågår med `vantar-claude` och vad som föll, i samma steg |
 | **Parkerad** | `parkerad`, ingen köetikett | Lead Architect eller CP, med en rad om varför. I appen: Parkera | Ingenting, och det är avsikten: ärendet ska kommas ihåg men väntar inte på någon. Tas det upp igen går det till Att göra |
-| **Klar** | Stängt som slutfört (`completed`) | Den som har provat: CP, QA, eller Claude med belägg i ärendet (regel 20). I appen: Markera klar | Återkommer felet öppnas ärendet igen, och är då Ny |
+| **Klar** | Stängt som slutfört (`completed`) | Claude, med Groks provutfall eller eget belägg i ärendet (regel 20). CP när provet krävde honom. I appen: Markera klar | Återkommer felet öppnas ärendet igen, och är då Ny |
 | **Stängd** | Stängt som inte planerat (`not_planned`) | Lead Architect eller CP, med skälet i en kommentar. I appen: Markera stängd | Öppnas igen om skälet inte längre gäller |
 
 Tre saker som inte är lägen men syns på kortet:
@@ -158,7 +173,7 @@ Regeln och händelsen står i arbetsregel 15. Exakt tre, och ingen fjärde.
 |---|---|---|---|
 | `vantar-claude` | Claude: bygga, granska, eller ett fel att titta på | Den som lämnar över till Claude: Grok efter en körning eller ett prov, CP efter ett beslut | Claude, i samma steg som nästa etikett sätts |
 | `vantar-grok` | Grok: merge, körning, eller inloggning och konfiguration, med blocket i en egen kommentar | Claude. På en PR sätts den först när PR:en får mergas så fort CI är grön | Grok, i samma steg som kvittensen skrivs |
-| `vantar-cp` | CP: ett beslut bara han kan fatta, eller ett prov i telefonen | Claude, med frågan på en rad i ärendet och i Dev med ett omnämnande. `leveranslage.mjs` efter en deploy, på det som är ute | CP:s svar tar inte bort den av sig självt: den som läser svaret byter etikett |
+| `vantar-cp` | CP måste göra något: ett beslut bara han kan fatta (riktning, pengar, hemligheter, hans data) eller ett prov som kräver hans telefon eller konto (besluten 8 dec) | Claude, med frågan på en rad i ärendet och i Dev med ett omnämnande. Inte längre `leveranslage.mjs` efter en deploy: det som är ute väntar på Grok | CP:s svar tar inte bort den av sig självt: den som läser svaret byter etikett |
 
 När en köetikett sätts ringer klockan: den som står på tur får en rad i Dev-gruppens chatt inom sekunder (`functions/koklocka.js`).
 Parkerade och stängda ärenden har ingen köetikett.
@@ -168,7 +183,7 @@ Parkerade och stängda ärenden har ingen köetikett.
 | Etikett | Betyder | Sätts av | Tas bort av |
 |---|---|---|---|
 | `ej-ute` | Mergat men inte ute i alla hubbar. Kortet visar Väntar på deploy | Actionen Tavlan vid merge, när PR:en rör `web/`, `functions/` eller reglerna | `leveranslage.mjs`, sist i knappen Deploy alla hubbar, när varje hubb kör merge-commiten. Aldrig för hand |
-| `granskas` | En kundrapport som ingen prövat. Ingen agent rör ärendet | Servern, på varje rapport ur menyn Rapportera fel eller önskemål, tillsammans med `kund` | CP eller Claude efter genomgången. Aldrig agenten som ska bygga |
+| `granskas` | En kundrapport som ingen prövat. Ingen agent rör ärendet | Servern, på varje rapport ur menyn Rapportera fel eller önskemål, tillsammans med `kund` | Claude vid genomgången (besluten 8 dec). Aldrig agenten som ska bygga |
 | `ko-larm` | Ett jobb har väntat mer än tio minuter på en körare | `scripts/kolarm.mjs`, som öppnar ett enda larmärende och stänger det när kön är borta | Skriptet. Larmärendet triageras inte och får inget läge |
 
 ### Sort, prioritet och ursprung: sätts av appen när en post blir ett ärende
@@ -202,9 +217,9 @@ Reglerna för varje steg står i [utveckling.md](utveckling.md) och arbetsregler
 | 7. Klar att merga | Blocket till Grok i en egen kommentar, och `vantar-grok`. Etiketten är beskedet: den sätts bara när PR:en får mergas så fort CI är grön. Ska något gå först: MERGA EFTER och länken, och ingen etikett än | Claude | PR:en bär `vantar-grok` |
 | 8. Merge | Grok mergar, skriver kvittensen i PR:en och tar bort etiketten. Blocket säger aldrig deploya (regel 19) | Grok | Tavlan flyttar ärendet till Färdig för test med `ej-ute`, eller håller det i Pågår om PR:en skrev `Del av` |
 | 9. Deploy | Efter genomgången 08.15 och 22.00, allt på `main` i en omgång, med knappen Deploy alla hubbar. Utanför omgångarna bara ett fel som gör skada live nu, med skälet i körningen. Ingen väntar på deployen | Den som har omgången | Oförändrat tills varje hubb kör commiten |
-| 10. Ute | Knappen mäter varje hubb, tar bort `ej-ute`, sätter `vantar-cp` och skriver versionen per hubb på ärendet. Kvittensen skrivs i varje mergad PR, och provlistan för omgången i Dev med ett omnämnande av CP | `leveranslage.mjs`, och den som har omgången | Färdig för test, redo att testa |
-| 11. Prov | Någon provar live det ärendet säger ska provas | CP eller QA | Godkänt: steg 12. Faller: tillbaka till Pågår, `vantar-claude`, med vad som föll |
-| 12. Stängt | Ärendet stängs som slutfört, med en rad om vad som provades och i vilken version | Den som provade | Klar. Har ärendet en post blir den Klar av sig själv |
+| 10. Ute | Knappen mäter varje hubb, tar bort `ej-ute`, sätter `vantar-grok` och skriver versionen per hubb på ärendet. Kvittensen skrivs i varje mergad PR, och provlistan för omgången i Dev med ett omnämnande av CP | `leveranslage.mjs`, och den som har omgången | Färdig för test, redo att testa |
+| 11. Prov | Någon provar live det ärendet säger ska provas | Grok (QA). CP bara när provet kräver hans telefon eller konto | Godkänt: steg 12. Faller: tillbaka till Pågår, `vantar-claude`, med vad som föll |
+| 12. Stängt | Ärendet stängs som slutfört, med en rad om vad som provades och i vilken version | Claude, med provutfallet | Klar. Har ärendet en post blir den Klar av sig själv |
 
 Rollerna i en rad var:
 
