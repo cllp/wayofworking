@@ -42,6 +42,8 @@ pekade ut som CP:s, och de gäller i hela filen:
 | Vem prioriterar | Claude ([arbetsregler.md](arbetsregler.md), regel 20). CP kan ändra ordningen när han vill |
 | Vem granskar Claudes egen kod | En oberoende agent och CI. Det Claude granskar åt andra agenter läser han rad för rad själv |
 | CP:s gamla inkorgsposter | Avstämningen stänger poster med länk till ett stängt ärende eller en mergad PR (cllp/lifehub.app PR 1199). Ingen massändring för hand |
+| Hur många ärenden står i Pågår | Ett per agent som arbetar, och agenten tar nästa först när det första är mergat eller lämnat vidare. Pågår betyder att någon arbetar på ärendet just nu. Det som väntar på en merge, ett prov eller ett beslut står i Färdig för test, Att göra eller hos den som ska svara, aldrig kvar i Pågår. CP 2026-12-08: "Och sen så jobbar vi med 1 ärende i taget." |
+| Vad som händer med en idé utan beslut | Den stängs som inte planerad, med en rad i idélistan i cllp/lifehub.app (`docs/ideer.md`), så att inget glöms och backloggen bara bär det som ska göras. Parkerad är för det som är beslutat men väntar på något bestämt, och skälet står i ärendet. CP 2026-12-08: "vi gör färdigt alla issues eller stänger de issues som är där" |
 
 ## Ärendets lägen
 
