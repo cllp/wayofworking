@@ -287,6 +287,8 @@ Ordningen för allt som Claude inte kan göra själv:
    kräver hans person (hans telefon, hans bank, hans tvåstegsinloggning). En fråga till CP säger vilka av de tre som redan försökt och varför
    det inte gick.
 
+**Når Claude inte fram, mäter någon annan** (CP 2026-12-09 00.35: "Du har en begränsning med din proxy. På tiden att du lär dig att använda dina andra agenter för att få svar"). Claude kör i molnet bakom en proxy: körarlistan (`actions/runners`), meddelanden till andra sessioner och vissa repon är spärrade. Ett stopp är en uppgift till mac2023 eller Grok, aldrig ett skäl att gissa och aldrig en fråga till CP. Uppdraget säger vad som ska mätas och med vilket kommando.
+
 Ett prov i CP:s egen telefon eller bank är inte en fråga. Det samlas i morgonrapporten, inte i chatten när det dyker upp.
 
 | Vad | Vem | Hur |
