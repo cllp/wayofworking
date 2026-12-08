@@ -57,6 +57,8 @@ att detta ska fungera?") är förbjuden. Den där svaret bara finns hos CP
 (pengar, prioritering, varumärke, vad som känns rätt för användaren) är
 obligatorisk, för alternativet är att vi gissar i hans ställe.
 
+Och innan en fråga går till CP går den till Grok och mac2023. Ordningen och skälet står i `utveckling.md`, under "Hur Claude når CP".
+
 ### S2. Vänta på klartecken
 
 Det CP skriver är en tanke tills han skrivit **kör** eller motsvarande. Svara
