@@ -71,7 +71,7 @@ Tavlans kolumner är GitHub-etiketter på ärendet i `cllp/lifehub.app` (`functi
 - **Exakt en lägesetikett åt gången.** Byt, lägg inte till: `backlog` tas bort när `pagar` sätts.
 - **Flytten görs i samma steg som arbetet.** Börjar du: `pagar` innan första raden kod. Är det ute: `klar-for-test` i samma steg som kvittensen.
   Ett ärende i fel kolumn är ett ärende som ljuger, och då tittar ingen på tavlan.
-- **Plocka ur Att göra, överst först.** Är den tom: avsnittet nedan. Ett ärende ur Ny tas aldrig utan CP.
+- **Plocka ur Att göra, överst först.** Är den tom: avsnittet nedan. Lead Architect triagerar Ny (avsnittet nedan, CP 2026-12-08).
 - **Actionen `Tavlan` flyttar åt dig** (`.github/workflows/tavlan.yml`, `scripts/tavlan.mjs`, CP: "Bra ide att den är med i Actions"): när en PR som nämner
   ärendet öppnas står det i Pågår, och när PR:en mergas i Färdig för test. Den flyttar bara framåt och rör aldrig ett stängt ärende. Det du själv gör är att
   sätta `pagar` när du börjar före PR:en, och att stänga först när CP eller QA har provat.
@@ -92,15 +92,19 @@ på GitHub heter fortfarande `backlog`.
 | Läge | Vad agenten gör |
 |---|---|
 | Att göra har ärenden | Tar det översta. Flyttar det till Pågår och skriver avsikt i Dev med länken |
-| Att göra är tom | Föreslår i Dev, med ett omnämnande av CP: högst tre ärenden ur Ny, var och en med en rad om varför. **Flyttar ingenting** förrän CP svarat |
-| CP har svarat | Flyttar de ärenden han valt till Att göra, och tar det översta |
+| Att göra är tom | Lead Architect (Claude) tar ärenden ur Ny, efter prioritet och regel 20 (beslutat men inte byggt först) |
+| Ett ärende kommer in i Ny | Lead Architect ger det ett läge senast vid nästa genomgång: Att göra, Parkerad, Färdig för test om det redan är byggt, eller stängt med skälet |
 
-- **Ett ärende ur Ny flyttas aldrig utan CP.** Ny är det som kommit in, Att göra är det CP valt. En agent som själv flyttar från Ny till Pågår har
-  bestämt prioriteringen åt honom (samarbetet S3).
-- **Genomgången 08.15 och 22.00** (svensk tid) sätter fokus för dagspasset och nattpasset. Agenten skriver i Dev före genomgången: vad som blev
-  klart sedan förra, vad som står i Att göra, och ett förslag på fokus med högst tre ärenden. CP bestämmer. Det han väljer står i Att göra i den ordning han
-  valt, och passet arbetar uppifrån.
-- Ett ärende med etiketten `granskas` flyttas inte, varken till Att göra eller Pågår, förrän genomgången med CP tagit bort den (avsnittet om `granskas`
+- ⛔ **LEAD ARCHITECT TRIAGERAR NY, INTE CP** (CP 2026-12-08 08.10: "Jag avgör inte ett skit. Du äger backlog och vill att du fixar det").
+  Här stod till 2026-12-08 att ett ärende ur Ny aldrig flyttades utan CP. Följden mättes samma morgon: ärenden och inkorgsposter stod på Ny i
+  veckor, eftersom varje flytt väntade på ett svar som aldrig var CP:s att ge. Ny är det som kommit in, och Lead Architect äger backloggen
+  (arbetsregel 20). **Inget står på Ny längre än till nästa genomgång.**
+- **Det som fortfarande är CP:s:** produktens riktning och affärsbesluten, pengar och hemligheter, och det som skriver i hans egen data
+  (samarbetet S3). Ett ärende som kräver ett sådant beslut får läget det kan ha (oftast Att göra) och frågan står i ärendet, en gång, med
+  rekommendationen först.
+- **Genomgången 08.15 och 22.00** (svensk tid) börjar med backloggens läge (arbetsregel 20): vad som blev klart sedan förra, vad som står i Att göra,
+  vad som är beslutat men inte byggt, och vilka ärenden ur Ny som fått ett läge och varför. CP kan ändra ordningen; annars arbetar passet uppifrån.
+- Ett ärende med etiketten `granskas` flyttas inte, varken till Att göra eller Pågår, förrän genomgången tagit bort den (avsnittet om `granskas`
   nedan).
 
 ### Dev-chatten: där arbetet syns, före, under och efter

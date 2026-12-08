@@ -412,12 +412,14 @@ och ingen säger att det inte är det.
   inget byggts tas före nytt arbete, eller så står det i ärendet varför inte
   och när.
 - **Läget ska stämma.** Påbörjat arbete är Pågår, mergat och ute är Färdig för
-  test, och det som är klart med belägg stängs. Ett ärende ur Ny flyttas till
-  Att göra bara med CP (`utveckling.md`), och därför läggs förslaget fram vid
-  genomgången, med en rad om varför.
+  test, och det som är klart med belägg stängs.
+- **Claude triagerar Ny, inte CP** (CP 2026-12-08 08.10: "Jag avgör inte ett
+  skit. Du äger backlog och vill att du fixar det"). Inget står på Ny längre
+  än till nästa genomgång: det får ett läge, Att göra, Parkerad, Färdig för
+  test eller stängt, med en rad om varför (`utveckling.md`).
 - **Genomgången 08.15 och 22.00 börjar med backloggens läge:** det som är
-  beslutat men inte byggt, det som inte rört sig på en vecka och förslagen ur
-  Ny. Inte bara det som blev klart sedan sist.
+  beslutat men inte byggt, det som inte rört sig på en vecka och vilka ärenden
+  ur Ny som fått ett läge och varför. Inte bara det som blev klart sedan sist.
 - **Regeln ska bli en spärr, inte bara en text** (samma lärdom som regel 19):
   backloggens läge räknas av ett skript och står i Dev före varje genomgång.
   Till dess är det Claudes uppgift att räkna det för hand.
