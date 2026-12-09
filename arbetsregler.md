@@ -235,7 +235,7 @@ inte om att de tio skulle tas, utan om "en permanent lösning" och inte ett
 enskilt ärende som kö. Ett ärende som samlar köns innehåll är en andra lista att
 hålla i takt med verkligheten (regel 2), och den ruttnar (regel 10).
 
-**Regeln:** själva PR:en eller ärendet är kön. Exakt en av tre etiketter säger
+**Regeln:** själva PR:en eller ärendet är kön. Exakt en av fyra etiketter säger
 vems tur det är:
 
 | Etikett | Vems tur | Vad som ska stå |
@@ -243,6 +243,7 @@ vems tur det är:
 | `vantar-claude` | Claude | Granskning, eller ett fel att titta på |
 | `vantar-grok` | Grok | Merge, deploy eller körning, med blocket som kommentar i PR:en eller ärendet |
 | `vantar-cp` | CP | Ett beslut eller ett test i telefonen, med frågan i en rad |
+| `vantar-gpt` | GPT | Prov, svep eller tåget, med uppdraget som kommentar |
 
 - Hård regel: **`vantar-grok` på en PR med grön CI betyder att Grok mergar direkt.**
   Etiketten är beskedet. Grok väntar inte också på ett MERGA NU i tråden, och
@@ -268,8 +269,11 @@ vems tur det är:
 - **Ett långt ärende med block är ingen kö.** Det går inte att se vems tur det
   är i en lång tråd, och ett block begravt i kommentar 40 hittas av ingen.
   Blocket läggs i en egen kommentar och etiketten sätts.
-- Etiketterna är exakt tre, med exakt de här namnen. En fjärde ("väntar-alla",
-  "blockerad") är en etikett som inte pekar ut någon.
+- Etiketterna är exakt fyra, med exakt de här namnen. En femte ("väntar-alla",
+  "blockerad") är en etikett som inte pekar ut någon. `vantar-gpt` kom till
+  2026-12-09 (CP: "Spara på Groks krut. Han är uppe i 80% och 5 dagar kvar" och
+  "Vi har GPT till vår hjälp"): förut gick allt till GPT via Grok i Dev och
+  kostade Groks budget. En ny etikett är en ny mottagare, aldrig ett nytt läge.
 - Hård regel: **Läs tråden innan du skriver i den, och skriv om ditt block när planen
   ändras.** CP 2026-11-03: "Varför läser ni inte varandras meddelanden?" Natten
   innan hade Claude skrivit i ramverkets PR 503 att ompinningen skulle ligga i
