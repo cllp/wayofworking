@@ -358,7 +358,7 @@ för att ställa frågor till mig, så ta mera beslut själv." Ordningen när en
 Kräver alltid CP:s ja före utförande: pengar, IAM, radering av produktionsdata
 och produktionsskrivningar.
 
-## 19. Utveckla, inte deploya. Deploy två gånger om dagen, aldrig per PR.
+## 19. Utveckla, inte deploya. Hela sviten på tåget, deploy efter grönt tåg, aldrig per PR.
 
 CP 2026-12-06, efter en eftermiddag där en deploy tog tre timmar: "Vi skall
 utveckla och inte deploya", "Varför deployar vi hela tiden? VI skall utveckla"
@@ -372,10 +372,13 @@ tog sedan två timmar hubb för hubb, och under tiden stod PR:arnas prov i kö.
 Claude följde deployen i stället för att bygga.
 
 **Regeln:**
-- **Deploy bara efter genomgången 08.15 och 22.00**, med allt som ligger på main.
-  Mellan dem mergas gröna PR:ar som vanligt, men ingenting deployas.
-- **Ett block till Grok säger aldrig "deploya".** Det säger "merga när CI är
-  grön". Deployen är omgångens, inte PR:ens.
+- **Deploy bara efter genomgången 08.15 och 22.00**, med det som gått med ett
+  grönt tåg. Mellan dem samlas PR:ar med beskedet KLAR FÖR TÅGET, och ingen PR
+  mergas ensam till main (`utveckling.md`, "Snabbt på dagen, tåget på natten,
+  deploy som eget steg", sedan 2026-12-09: hela sviten körs en gång per tåg i
+  stället för en gång per PR).
+- **Ett besked säger aldrig "deploya".** Det säger KLAR FÖR TÅGET. Deployen är
+  omgångens, inte PR:ens.
 - **Undantaget är ett fel som gör skada live nu.** Det går direkt, ensamt, och
   skälet skrivs i körningen.
 - **Ingen agent väntar på en deploy.** Den som har lämnat över bygger vidare.
