@@ -520,7 +520,9 @@ godkänner inte sin egen kod.
 
 **GROKS BUDGET SPARAS, GPT TAR DET SOM KAN TAS** (CP 2026-12-09: "Spara på Groks krut. Han är uppe i 80% och 5 dagar kvar" och "Vi har
 GPT till vår hjälp"). Prov, svep, uppdrag att vidarebefordra i Dev och tåget går till GPT. Grok tar bara det som kräver hans nycklar eller
-konton, som deploy och Firebase, och det samlas till en gång per tåg. Gäller tills CP säger annat.
+konton, som deploy och Firebase, och det samlas till en gång per tåg. **Merge går till mac2023** (CP 2026-12-09: "Kan du använda
+Mac för merge för att spara på grok?"): han söker `vantar-grok` med MERGA NU och grön CI var halvtimme och mergar, och Grok tar det bara
+om mac2023 inte svarat inom en timme. Gäller tills CP säger annat, och tills tåget mergar av sig själv.
 
 **REGELN OM INLOGGNING, KONFIGURATION OCH HUR CP NÅS BOR I `cllp/lifehub.app` `CLAUDE.md`** (CP 2026-11-18: "Bolag Ops hör till mitt Fucking bolag och inte till apputveckling"). Den skrevs här först, i fel repo, och flyttades samma kväll.
 
