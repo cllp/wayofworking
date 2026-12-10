@@ -521,6 +521,8 @@ godkänner inte sin egen kod.
 | Utveckling när Claudes budget inte räcker (CP 2026-10-23) | **Grok** | Bygger efter en spec från Claude, i utkast-PR. Claude granskar, CP mergar. Deployar aldrig sin egen kod före granskning |
 | Produktägare | **CP** | Besluten, prioriteringen och vad klart betyder |
 
+**CLAUDE NÅR LIFE HUBS API SJÄLV** (CP 2026-12-10: "Att ha API:nyckel som du fått för 100år sedan är elementärt"). Claudes molnmiljö har en nyckel för hela hubben till `my.life-hub.app`, som en nätverkshemlighet: anropen får den av sig själva, och varje anrop säger `groupId`. Chatten i Dev, Biblioteket, ärenden och allt annat API:t kan gör Claude därför själv, och det går aldrig via Grok eller mac2023. Kontrollera miljön (`get_environment`, nätverkshemligheterna) innan du säger att något inte går att nå.
+
 **GROKS BUDGET SPARAS, GPT TAR DET SOM KAN TAS** (CP 2026-12-09: "Spara på Groks krut. Han är uppe i 80% och 5 dagar kvar" och "Vi har
 GPT till vår hjälp"). Prov, svep, uppdrag att vidarebefordra i Dev och tåget går till GPT. Grok tar bara det som kräver hans nycklar eller
 konton, som deploy och Firebase, och det samlas till en gång per tåg. **Merge går till mac2023** (CP 2026-12-09: "Kan du använda
