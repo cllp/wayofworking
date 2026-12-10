@@ -344,6 +344,8 @@ en merge-knapp som inte finns.
 
 ## SNABBT PÅ DAGEN, TÅGET PÅ NATTEN, DEPLOY SOM EGET STEG
 
+Som bild: `skisser/ci-processen/` (spec, PDF och PNG, profilen LifeHub).
+
 > ⛔ **Hård regel i alla repon som har CI. Utveckling är en sak, deploy är en annan, och ingen av dem väntar på den andra.**
 
 CP 2026-12-09 kväll: "Kan man göra det effektivare på nåt sätt så att vi slår ihop saker och runners går under hela natten utan att vi
