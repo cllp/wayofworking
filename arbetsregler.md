@@ -235,7 +235,7 @@ inte om att de tio skulle tas, utan om "en permanent lösning" och inte ett
 enskilt ärende som kö. Ett ärende som samlar köns innehåll är en andra lista att
 hålla i takt med verkligheten (regel 2), och den ruttnar (regel 10).
 
-**Regeln:** själva PR:en eller ärendet är kön. Exakt en av tre etiketter säger
+**Regeln:** själva PR:en eller ärendet är kön. Exakt en av fyra etiketter säger
 vems tur det är:
 
 | Etikett | Vems tur | Vad som ska stå |
@@ -243,6 +243,7 @@ vems tur det är:
 | `vantar-claude` | Claude | Granskning, eller ett fel att titta på |
 | `vantar-grok` | Grok | Merge, deploy eller körning, med blocket som kommentar i PR:en eller ärendet |
 | `vantar-cp` | CP | Ett beslut eller ett test i telefonen, med frågan i en rad |
+| `vantar-gpt` | GPT | Prov, svep eller tåget, med uppdraget som kommentar |
 
 - Hård regel: **`vantar-grok` på en PR med grön CI betyder att Grok mergar direkt.**
   Etiketten är beskedet. Grok väntar inte också på ett MERGA NU i tråden, och
@@ -268,8 +269,11 @@ vems tur det är:
 - **Ett långt ärende med block är ingen kö.** Det går inte att se vems tur det
   är i en lång tråd, och ett block begravt i kommentar 40 hittas av ingen.
   Blocket läggs i en egen kommentar och etiketten sätts.
-- Etiketterna är exakt tre, med exakt de här namnen. En fjärde ("väntar-alla",
-  "blockerad") är en etikett som inte pekar ut någon.
+- Etiketterna är exakt fyra, med exakt de här namnen. En femte ("väntar-alla",
+  "blockerad") är en etikett som inte pekar ut någon. `vantar-gpt` kom till
+  2026-12-09 (CP: "Spara på Groks krut. Han är uppe i 80% och 5 dagar kvar" och
+  "Vi har GPT till vår hjälp"): förut gick allt till GPT via Grok i Dev och
+  kostade Groks budget. En ny etikett är en ny mottagare, aldrig ett nytt läge.
 - Hård regel: **Läs tråden innan du skriver i den, och skriv om ditt block när planen
   ändras.** CP 2026-11-03: "Varför läser ni inte varandras meddelanden?" Natten
   innan hade Claude skrivit i ramverkets PR 503 att ompinningen skulle ligga i
@@ -358,7 +362,7 @@ för att ställa frågor till mig, så ta mera beslut själv." Ordningen när en
 Kräver alltid CP:s ja före utförande: pengar, IAM, radering av produktionsdata
 och produktionsskrivningar.
 
-## 19. Utveckla, inte deploya. Deploy två gånger om dagen, aldrig per PR.
+## 19. Utveckla, inte deploya. Hela sviten på tåget, deploy efter grönt tåg, aldrig per PR.
 
 CP 2026-12-06, efter en eftermiddag där en deploy tog tre timmar: "Vi skall
 utveckla och inte deploya", "Varför deployar vi hela tiden? VI skall utveckla"
@@ -372,10 +376,13 @@ tog sedan två timmar hubb för hubb, och under tiden stod PR:arnas prov i kö.
 Claude följde deployen i stället för att bygga.
 
 **Regeln:**
-- **Deploy bara efter genomgången 08.15 och 22.00**, med allt som ligger på main.
-  Mellan dem mergas gröna PR:ar som vanligt, men ingenting deployas.
-- **Ett block till Grok säger aldrig "deploya".** Det säger "merga när CI är
-  grön". Deployen är omgångens, inte PR:ens.
+- **Deploy bara efter genomgången 08.15 och 22.00**, med det som gått med ett
+  grönt tåg. Mellan dem samlas PR:ar med beskedet KLAR FÖR TÅGET, och ingen PR
+  mergas ensam till main (`utveckling.md`, "Snabbt på dagen, tåget på natten,
+  deploy som eget steg", sedan 2026-12-09: hela sviten körs en gång per tåg i
+  stället för en gång per PR).
+- **Ett besked säger aldrig "deploya".** Det säger KLAR FÖR TÅGET. Deployen är
+  omgångens, inte PR:ens.
 - **Undantaget är ett fel som gör skada live nu.** Det går direkt, ensamt, och
   skälet skrivs i körningen.
 - **Ingen agent väntar på en deploy.** Den som har lämnat över bygger vidare.

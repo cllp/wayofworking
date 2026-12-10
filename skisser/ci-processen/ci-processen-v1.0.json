@@ -1,0 +1,229 @@
+{
+  "title": "CI-processen",
+  "profil": "lifehub",
+  "meta": "Så går en ändring ut",
+  "footer": "CI-processen, version 1.0, den 10 december 2026 08.00",
+  "pages": [
+    {
+      "eyebrow": "CI-processen",
+      "title": "Snabbt på dagen, tåget på natten, deploy som eget steg",
+      "mark": "tåget på natten",
+      "lede": "Varje PR får bara en snabb kontroll. Hela sviten körs en gång per tåg, och bara det som gått med ett grönt tåg deployas.",
+      "bodyTop": 36,
+      "gap": 28,
+      "blocks": [
+        {
+          "type": "process",
+          "lanes": [
+            "Utveckling",
+            "Tåget",
+            "Main och deploy",
+            "Prov"
+          ],
+          "cols": 6,
+          "height": 580,
+          "nodeW": 180,
+          "nodeH": 76,
+          "nodes": [
+            {
+              "id": "u1",
+              "t": "Ärende",
+              "lane": 0,
+              "col": 0
+            },
+            {
+              "id": "u2",
+              "t": "PR med snabbkontroll, 5 till 10 minuter",
+              "lane": 0,
+              "col": 1
+            },
+            {
+              "id": "u3",
+              "t": "Granskad: KLAR FÖR TÅGET",
+              "lane": 0,
+              "col": 2,
+              "strong": true
+            },
+            {
+              "id": "t1",
+              "t": "Tåget 06.00 och 20.00: hela sviten en gång",
+              "lane": 1,
+              "col": 2,
+              "strong": true
+            },
+            {
+              "id": "t2",
+              "t": "Halveras tills den som fäller är hittad",
+              "lane": 1,
+              "col": 4
+            },
+            {
+              "id": "t3",
+              "t": "Den PR:en åker av med beskedet på sig",
+              "lane": 1,
+              "col": 5
+            },
+            {
+              "id": "m1",
+              "t": "Main spolas fram till den provade commiten",
+              "lane": 2,
+              "col": 2
+            },
+            {
+              "id": "m2",
+              "t": "Deploy alla hubbar 08.15 och 22.00",
+              "lane": 2,
+              "col": 3
+            },
+            {
+              "id": "p1",
+              "t": "Prov live och kvittens",
+              "lane": 3,
+              "col": 3
+            }
+          ],
+          "edges": [
+            {
+              "from": "u1",
+              "to": "u2"
+            },
+            {
+              "from": "u2",
+              "to": "u3"
+            },
+            {
+              "from": "u3",
+              "to": "t1",
+              "label": "klar-for-taget",
+              "lw": 150
+            },
+            {
+              "from": "t1",
+              "to": "t2",
+              "label": "rött",
+              "lw": 70
+            },
+            {
+              "from": "t2",
+              "to": "t3"
+            },
+            {
+              "from": "t1",
+              "to": "m1",
+              "label": "grönt",
+              "lw": 70
+            },
+            {
+              "from": "m1",
+              "to": "m2"
+            },
+            {
+              "from": "m2",
+              "to": "p1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eyebrow": "CI-processen",
+      "yta": "ljus",
+      "title": "Vem gör vad, och var vi är",
+      "lede": "Ingen PR går ensam till main. Den som skrev koden mergar den inte.",
+      "bodyTop": 24,
+      "gap": 20,
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Vem",
+            "Gör",
+            "Gör inte"
+          ],
+          "rows": [
+            [
+              "Claude",
+              "Bygger, granskar varje PR rad för rad och märker den KLAR FÖR TÅGET",
+              "Mergar sin egen kod eller deployar"
+            ],
+            [
+              "mac2023",
+              "Spolar fram main till det gröna tåget, sköter körarna, provar på Mac och iPhone",
+              "Deployar"
+            ],
+            [
+              "Grok",
+              "Deploy alla hubbar och allt som kräver nycklarna till Firebase",
+              "Det mac2023 eller GPT kan ta"
+            ],
+            [
+              "GPT",
+              "Provar det som är ute och kvitterar i ärendet",
+              "Ändrar kod"
+            ],
+            [
+              "CP",
+              "Beslut som bara han kan ta",
+              "Merge, deploy och prov"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Del",
+            "Läge",
+            "Hur det går till"
+          ],
+          "rows": [
+            [
+              "Snabbkontroll per PR",
+              {
+                "text": "Fungerar",
+                "tone": "salvia"
+              },
+              "Bygget och proven för det som ändrats, på några minuter"
+            ],
+            [
+              "Tåget två gånger per dygn",
+              {
+                "text": "Fungerar",
+                "tone": "salvia"
+              },
+              "Första skarpa tåget gick grönt den 10 december"
+            ],
+            [
+              "Halvering vid rött",
+              {
+                "text": "Byggd",
+                "tone": "ockra"
+              },
+              "Den PR som fäller åker av, resten går vidare"
+            ],
+            [
+              "Deployspärr",
+              {
+                "text": "Byggd",
+                "tone": "ockra"
+              },
+              "Bara en commit som gått med ett grönt tåg deployas"
+            ],
+            [
+              "Main framspolad av sig själv",
+              {
+                "text": "Inte byggd",
+                "tone": "terrakotta"
+              },
+              "I dag kör mac2023 eller Grok tågets kommando"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "heading": "Brådskande rättelse",
+          "body": "Ett fel som gör skada live nu får etiketten hela-sviten: hela sviten körs på just den PR:en, och den går ensam till main och ut."
+        }
+      ]
+    }
+  ]
+}

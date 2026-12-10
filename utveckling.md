@@ -221,40 +221,11 @@ och katalogen. Ingen andra inloggning direkt mot `lifehub-my` (CP 2026-10-02).
 Importen av CP:s data till `lifehub-my` körs först när CP säger "kör cutover".
 Fram till dess är instansen tom, och det är väntat.
 
-## ALLA ACTIONS-JOBB KÖR PÅ 2017-MACEN
+## KÖRARNA ÄR EN DELAD RESURS, OCH DE STÅR I `korare.md`
 
-CP 2026-11-18, efter att GitHubs maskiner slutat starta jobb i de privata reponas ("spending limit needs to be increased"):
-"Jag vill inte betala mer för github så kör så mkt du kan på macken." Det är ett beslut om pengar, och det är CP:s.
-
-| Jobb | `runs-on` |
-|---|---|
-| Alla tunga och alla med inloggning | `[self-hosted, macOS, mbp2017]` |
-| De lätta (`projektmal`, tavlan) | PiOne, med Macen som reserv via repovariabeln `LATTA_JOBB_PA_MACEN` (`docs/runners/pione.md`, #931) |
-
-- Steget "Alla jobb på egna maskiner" i `prov.yml` (hette "Alla jobb på Macen" till 2026-11-21) är rött för varje `runs-on` mot GitHubs
-  maskiner (`ubuntu-`, `windows-`, `macos-`) och mot Groks box, och för ett jobb på Pi:n utan Macen som reserv. Provat åt båda hållen 2026-11-18: grönt med ändringen, rött med en rad tillbaka på ubuntu, boxen eller `macos-14`.
-- Varje jobb kör `.github/actions/mac-verktyg` efter checkout. Där står skälen, i korthet:
-  - Python 3.12, eftersom banksynken läser tider med `Z`, vilket Python 3.9 inte kan.
-  - jq och gh med kontrollsumma.
-  - `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=mac14`, eftersom Playwright inte stöder macOS 13.
-- Det som föll första gången proven gick på Macen (körning 44242420737) var verktyg, inte prov. Inget prov hoppas över eller stängs av
-  för att Macen är en Mac.
-- **Fem runners på en dator, ett per repo, så jobb från olika repon kör samtidigt.** Två saker går därför genom låset
-  `scripts/ci/las.sh`, som fungerar på macOS (inget `flock` där) och har samma låsfil i alla repon:
-  - Regelproven, eftersom emulatorn står på port 8080 i alla repon (`/tmp/lifehub-firebase-emulator.lock`).
-  - De tunga stegen: grinden, vitest, e2e och functions-sviten (`/tmp/tunga-steg.lock`, arbetsreglernas regel 14). Functions-sviten tog 12
-    minuter ensam på Macen och nådde 15 minuters taket när andra repon körde samtidigt (körning 44304941972), så jobbet har 60.
-  Låset tar över när ägaren inte lever längre, och taket är ett rött fel. Provat i `scripts/__tests__/las.test.mjs`: rött utan låset,
-  grönt med det.
-- **PIONE SEDAN 2026-11-21 (#931).** Grok satte upp en Raspberry Pi 4 (`pione-lifehub.app`, ARM64, 4 GB) som alltid är på, eftersom Macen
-  kör ett jobb i taget: samma dag stod en webbdeploy i kö i 77 minuter. De lätta jobben utan inloggning går där. Allt som är tungt, kräver
-  Java eller en webbläsare, eller deployar, stannar på Macen. Vilka jobb, växeln och driften: `docs/runners/pione.md`.
-- **Ramverket (`cllp/ops-framework`) stannar på GitHubs maskiner.** Repot är publikt, och där kostar minuterna inget.
-
-**Historik, samma dygn:**
-- 23.24: alla jobb på Groks box, eftersom minuterna var slut.
-- 05.59: alla Linux-jobb på `ubuntu-latest`, eftersom boxen fryses och dödade varje jobb den natten (fem gånger mellan 02.13 och 05.18).
-- Sedan: den här regeln, när också kvoten för GitHubs maskiner visade sig slut.
+Vilka maskiner som kör jobben, vem som sköter dem, vad var och en tar och vad man gör när kön står still står i [korare.md](korare.md).
+Det som stod här till 2026-12-09 (alla jobb på 2017-Macen, PiOne, låset, historiken från 2026-11-18) är flyttat dit. Körarna kör jobb åt
+flera repon, så de hör inte hemma under ett av dem.
 
 ## HUR CLAUDE NÅR CP: BARA BESLUT, I DEV MED ETT OMNÄMNANDE. ALLT ANNAT GÖRS UTAN ATT FRÅGA
 
@@ -350,8 +321,12 @@ svaret antingen "merga allt direkt" eller "merga inget", och båda är fel.
 | **MERGA NU** | CI grön, inget öppet på mig, inget annat behöver gå först | Tryck merge |
 | **VÄNTA** | Något saknas, och skälet står utskrivet efter ordet | Ingenting, jag återkommer |
 | **MERGA EFTER `<länk>`** | Den hänger på en annan PR | Merga den andra först |
+| **KLAR FÖR TÅGET** | Snabbkontrollen är grön och inget är öppet på mig. Den går med nästa tåg | Ingenting. Tåget tar den |
 
 **Saknas beskedet har jag gjort fel. Fråga, merga inte.**
+
+**SEDAN 2026-12-09 ÄR KLAR FÖR TÅGET DET VANLIGA BESKEDET.** En PR mergas inte ensam till main. Den samlas på nattens tåg, och MERGA NU
+gäller bara tåget självt och en brådskande rättelse (avsnittet "Snabbt på dagen, tåget på natten, deploy som eget steg").
 
 **MERGA NU SKRIVS FÖRST NÄR CI FAKTISKT ÄR GRÖN, INTE NÄR DEN STARTAT.**
 Hänt 2026-09-18: ramverkets PR 47 mergades 17:01:23 medan `check` och `scaffold`
@@ -367,26 +342,79 @@ ramverkets main, och appen bygger på ett commit som kan försvinna vid en squas
 och läsa, aldrig något att trycka på en knapp för. Blandas de två letar CP efter
 en merge-knapp som inte finns.
 
-## DEPLOY TVÅ GÅNGER OM DAGEN, EFTER GENOMGÅNGEN, OCH I BAKGRUNDEN
+## SNABBT PÅ DAGEN, TÅGET PÅ NATTEN, DEPLOY SOM EGET STEG
 
-CP 2026-11-22, medan PR 938 deployades: "Vet inte varför vi deployar så ofta och tar tid på det? Är det inte bättre att vi gör klart fler saker
-innan vi kör deploy?" och sedan "Ja, sluta deploya så ofta, låt oss komma vidare istället. Du sitter och väntar på att saker skall ut och rullar
-tummarna istället för att jobba vidare. Hitta en effektivare rutin."
+Som bild: `skisser/ci-processen/` (spec, PDF och PNG, profilen LifeHub).
 
-Mätt samma förmiddag: fem deployomgångar sedan dagen innan klockan 16, och varje omgång tog ungefär en timme av 2017-Macen (funktionerna 20 till
-30 minuter per hubb, plus webben). Macen kör ett jobb i taget, så under den timmen stod andra PR:ars CI i kö. Samtidigt låg 44 ärenden i Färdig för
-test, alltså ute men inte provade: varje ny deploy gav CP mer att prova, inte mindre.
+> ⛔ **Hård regel i alla repon som har CI. Utveckling är en sak, deploy är en annan, och ingen av dem väntar på den andra.**
+
+CP 2026-12-09 kväll: "Kan man göra det effektivare på nåt sätt så att vi slår ihop saker och runners går under hela natten utan att vi
+stannar av i utvecklingen. Utveckla är en sak, deploya är en annan." Och: "Ja vi måste sätta denna process stenhårt ... Detta är en lärdom
+för ett problem som vi dragits med i snart ett år. Det har slösat pengar på github och tid för oss."
+
+**Händelsen, mätt samma kväll i lifehub.app:**
+- Varje PR körde hela sviten för sig, cirka 50 körarminuter (`rot` 25, `webben` 12, `functions` 10), och `rot` och `functions` fick bara gå
+  på en Mac. Nio PR:ar stod i kö efter varandra, `rot` väntade en timme, och ingen av dem hann bli grön före kvällens deploy.
+- Main blev rött på storleksvakten (`check:jsstorlek`, 427 byte över) av dagens PR:ar **tillsammans**, fast var och en var grön för sig.
+  Att prova en PR i taget provar aldrig det som faktiskt går ut.
+- Samma problem har setts sedan 2026-09-19 ("GitHub-minuterna börjar gå i taket"), 2026-11-18 (minuterna slut, allt till Macen) och
+  2026-11-22 (deploy fem gånger på ett dygn, "du sitter och väntar på att saker skall ut"). Varje gång rättades symptomet: färre PR:ar,
+  annan maskin, färre deployer. Ingen av dem skilde utvecklingen från kontrollen.
 
 **Regeln:**
-- **Deploy efter genomgången 08.15 och 22.00**, med allt som mergats sedan förra. CP mergar som vanligt mellan dem, och Claude samlar.
-- **Undantaget är ett fel som gör skada live nu.** Det går direkt, ensamt.
-- **Deployen går i bakgrunden.** Ett skript startar hubb för hubb (funktionerna, sedan webben, för My och SessionStudio) och Claude kodar vidare under
-  tiden. Ingen väntar i förgrunden på Macen.
-- **Kvittensen skrivs i varje mergad PR som omgången tog med**, och provlistan för omgången går i Dev med ett omnämnande av CP.
-- ⛔ **En leverans är klar först när alla hubbar kör den, i samma omgång** (cllp/lifehub.app#783, CP 2026-11-18: "783 går på din
-  rekommendation"). Knappen är **Deploy alla hubbar** (`deploy-alla.yml` i lifehub.app): den tar varje hubb i tur och ordning, stannar vid första
-  fel och mäter sist att varje hubbs webb och funktioner visar den deployade commiten. Kvittensen räknar upp varje hubb med version och sha. En
-  hubb som inte svarar är aldrig klar.
+
+1. **Ingen PR mergas ensam till main.** Main flyttas bara fram till ett tåg som hela sviten är grön på, och till exakt den commit som
+   provades. Ingen squash av tåget, så att GitHub ser PR:arna som mergade och tavlan flyttar dem.
+2. **Per PR körs bara snabbkontrollen** (5 till 10 minuter: bygge, lint, typer och de enhetsprov beroendegrafen pekar ut). Den är **ingen
+   grind** och kallas aldrig så. Grön snabbkontroll och inget öppet på mig ger beskedet **KLAR FÖR TÅGET**, aldrig MERGA NU. Skriv inga
+   listor över sökvägar för hand: lifehub.app har tagit bort sådana filter två gånger, för att en PR bröt ett prov som inte kördes.
+3. **Tåget går två gånger per dygn och stänger 20.00 och 06.00.** Alla PR:ar med KLAR FÖR TÅGET slås ihop på en egen gren ovanpå main,
+   generatorerna körs efter hopslagningen och hela sviten körs **en gång**. Det som inte är klart när tåget stänger tar nästa. En avgång
+   per dygn är för glest: en PR som missar eller åker av väntar då ett till två dygn.
+4. **Grönt tåg får MERGA NU**, och main spolas fram till det.
+5. **Rött tåg halveras tills den PR som fäller är hittad**, högst tolv prov per tåg (en spärr mot slingor, inte ett mål: med två försök hade
+   samma PR:ar fastnat varje natt). Den PR som fäller åker av, och beskedet skrivs **på den PR:en** med det prov som föll (agenten
+   som skrev den finns inte kvar på morgonen). Resten går. Den som åkte av rättas och tar nästa tåg.
+6. **Bara det som gått med ett grönt tåg deployas**, vid genomgången: 06.00-tåget 08.15, 20.00-tåget 22.00. Deployen är ett eget steg med
+   **Deploy alla hubbar** och kvittens (se nedan), och den går i bakgrunden medan utvecklingen fortsätter.
+7. **En brådskande rättelse** (ett fel som gör skada live nu) går ensam till main med hela sviten och deployas direkt. CP avgör vad som är
+   brådskande. Efter den byggs tåget om på nya main. Stiger antalet brådskande rättelser kringgås tåget, och det är ett fel.
+8. **Bygg vidare på en annan PR:s gren**, med MERGA EFTER, **aldrig på tåget**: tåget byggs om varje gång. Faller botten faller stapeln.
+9. **Ramverkets tåg går före appens.** Ramverket publiceras först, och ompinningen åker med appens tåg som en egen commit. Är ramverkets tåg
+   rött åker app-PR:ar som beror på det av samma natt.
+10. **Genererade filer och storleksvakter löses aldrig för hand.** Krockar i genererade filer löses av tågskriptet, som kör generatorerna.
+    Storleksvakten mäts på tåget, och snabbkontrollen redovisar varje PR:s tillskott, så att det syns vem som ska av.
+
+**Vem gör vad:**
+- **Tåget byggs av ett arbetsflöde**, inte av en agent för hand. Tills arbetsflödet finns i ett repo bygger GPT tåget där, och skriver
+  utfallet i Dev.
+- **Deployen** görs av den som har nycklarna, med kvittens. Grok tar den bara när ingen annan kan.
+- **Körarna** sköts av mac2023 ([korare.md](korare.md)).
+- **CP** avgör vad som är brådskande, och om GitHubs maskiner får användas som reserv. Det kostar pengar och är hans beslut.
+
+**Mätetal**, som tåget skriver i sin sammanfattning och som läses vid genomgången:
+- tid från KLAR FÖR TÅGET till produktion, median och sämsta, mål under 14 timmar
+- andel gröna tåg på första försöket, mål över 80 procent
+- körarminuter per dygn, egna och GitHubs, och GitHubs kostnad per månad
+- antal PR:ar som åkt av, och hur många av dem snabbkontrollen borde ha fångat (måttet på om snabbkontrollen duger)
+- antal brådskande rättelser per vecka, och antal röda main, som ska vara noll
+
+**Regel här, mekanik i repot.** Regeln ovan gäller alla repon. Hur den byggs står i varje repo, bredvid koden: snabbkontrollens innehåll,
+tågskriptet, körarval, halveringen och tidsgränserna. I lifehub.app i `.github/workflows/` och cllp/lifehub.app#1267, deployens kommandon i
+`docs/operations-guide.md`, ramverkets publicering i dess README. Där mekaniken inte är byggd än gäller regeln ändå, och det som saknas står
+i repots ärende.
+
+Andra bedömningen från Fable 2026-12-09 är inarbetad: två avgångar i stället för en, main bara till provad commit, generatorer och
+storleksvakt på tåget, ramverkets ordning, och att snabbkontrollen aldrig blir en grind.
+
+**Kvittensen efter deployen.** Kvittensen skrivs i varje PR som tåget tog med, och provlistan går i Dev med ett omnämnande av CP.
+⛔ **En leverans är klar först när alla hubbar kör den, i samma omgång** (cllp/lifehub.app#783). Knappen är **Deploy alla hubbar**
+(`deploy-alla.yml` i lifehub.app): den tar varje hubb i tur och ordning, stannar vid första fel och mäter sist att varje hubbs webb och
+funktioner visar den deployade commiten. Kvittensen räknar upp varje hubb med version och sha. En hubb som inte svarar är aldrig klar.
+
+**Historik, ersatt 2026-12-09:** "Deploy två gånger om dagen, efter genomgången, och i bakgrunden" (CP 2026-11-22: "sluta deploya så ofta,
+låt oss komma vidare istället"). Tiderna 08.15 och 22.00 och att deployen går i bakgrunden står kvar. Det som är nytt är att det som
+deployas har provats tillsammans, och att ingen PR väntar på hela sviten för sig.
 
 ## EN PR PER ARBETSPASS, INTE EN PER FIX
 
@@ -492,6 +520,14 @@ godkänner inte sin egen kod.
 | Ekonomi och personligt | **Grok** | Det som rör CP:s ekonomi |
 | Utveckling när Claudes budget inte räcker (CP 2026-10-23) | **Grok** | Bygger efter en spec från Claude, i utkast-PR. Claude granskar, CP mergar. Deployar aldrig sin egen kod före granskning |
 | Produktägare | **CP** | Besluten, prioriteringen och vad klart betyder |
+
+**CLAUDE NÅR LIFE HUBS API SJÄLV** (CP 2026-12-10: "Att ha API:nyckel som du fått för 100år sedan är elementärt"). Claudes molnmiljö har en nyckel för hela hubben till `my.life-hub.app`, som en nätverkshemlighet: anropen får den av sig själva, och varje anrop säger `groupId`. Chatten i Dev, Biblioteket, ärenden och allt annat API:t kan gör Claude därför själv, och det går aldrig via Grok eller mac2023. Kontrollera miljön (`get_environment`, nätverkshemligheterna) innan du säger att något inte går att nå.
+
+**GROKS BUDGET SPARAS, GPT TAR DET SOM KAN TAS** (CP 2026-12-09: "Spara på Groks krut. Han är uppe i 80% och 5 dagar kvar" och "Vi har
+GPT till vår hjälp"). Prov, svep, uppdrag att vidarebefordra i Dev och tåget går till GPT. Grok tar bara det som kräver hans nycklar eller
+konton, som deploy och Firebase, och det samlas till en gång per tåg. **Merge går till mac2023** (CP 2026-12-09: "Kan du använda
+Mac för merge för att spara på grok?"): han söker `vantar-grok` med MERGA NU och grön CI var halvtimme och mergar, och Grok tar det bara
+om mac2023 inte svarat inom en timme. Gäller tills CP säger annat, och tills tåget mergar av sig själv.
 
 **REGELN OM INLOGGNING, KONFIGURATION OCH HUR CP NÅS BOR I `cllp/lifehub.app` `CLAUDE.md`** (CP 2026-11-18: "Bolag Ops hör till mitt Fucking bolag och inte till apputveckling"). Den skrevs här först, i fel repo, och flyttades samma kväll.
 
