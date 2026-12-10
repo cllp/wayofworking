@@ -370,7 +370,8 @@ för ett problem som vi dragits med i snart ett år. Det har slösat pengar på 
    generatorerna körs efter hopslagningen och hela sviten körs **en gång**. Det som inte är klart när tåget stänger tar nästa. En avgång
    per dygn är för glest: en PR som missar eller åker av väntar då ett till två dygn.
 4. **Grönt tåg får MERGA NU**, och main spolas fram till det.
-5. **Rött tåg halveras, högst två försök.** Den PR som fäller åker av, och beskedet skrivs **på den PR:en** med det prov som föll (agenten
+5. **Rött tåg halveras tills den PR som fäller är hittad**, högst tolv prov per tåg (en spärr mot slingor, inte ett mål: med två försök hade
+   samma PR:ar fastnat varje natt). Den PR som fäller åker av, och beskedet skrivs **på den PR:en** med det prov som föll (agenten
    som skrev den finns inte kvar på morgonen). Resten går. Den som åkte av rättas och tar nästa tåg.
 6. **Bara det som gått med ett grönt tåg deployas**, vid genomgången: 06.00-tåget 08.15, 20.00-tåget 22.00. Deployen är ett eget steg med
    **Deploy alla hubbar** och kvittens (se nedan), och den går i bakgrunden medan utvecklingen fortsätter.
