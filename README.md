@@ -3,6 +3,10 @@
 **En källa för hur CP och alla agenter arbetar, i alla repon.** Claude, GPT, Grok, Cursor och den som kommer härnäst läser samma text,
 härifrån, innan de börjar. Repot hör inte till någon leverantör: inga filer här är skrivna för en viss agent.
 
+## Ny agent i teamet
+
+Börja med [Agent Guide: onboarding](agentguide.md). Den samlar läsordning, identitet och åtkomst, Dev, väckning, runner och första granskade leveransen. Reglernas original finns kvar nedan.
+
 ## Läs i den här ordningen
 
 | # | Fil | Vad | Gäller |
