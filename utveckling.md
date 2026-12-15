@@ -44,6 +44,29 @@ att koncentrera sig på det viktiga och kreativa och mindre tid framför en skä
 
 ---
 
+## ⛔ UTVECKLINGSPROCESSEN: ETT FLÖDE, EN DEPLOY OM DAGEN
+
+CP 2026-12-15: "GÖR EN ORDENTLIG UTVECKLINGSPROCESS. DU KOSTAR MIG PENGAR OCH TID OCH FUCKING MKT TÅLAMOD. JAG VILL HA EN PROCESS NU!"
+
+**Händelsen.** Den 15 december gick halva veckans Claude-budget åt till att vänta på prov, läsa notiser, lägga in main i samma grenar om och om igen och
+skicka MERGA NU i Dev. Fem PR:ar i ramverket bar var sitt versionsnummer, så varje merge gjorde de andra fyra konfliktfyllda, och varje varv tog en timme.
+En deploy beställdes och fick ställas in ("Vi behöver inte deploya nåt om vi har saker kvar"). Det här avsnittet går före allt annat i filen som säger
+något annat om takt, merge, tåg och deploy.
+
+CP samma kväll: "MERGA SJÄLV. VARFÖR MÅSTE DET VARA SÅ MÅNGA INBLANDADE???" och "HITTA DET SNABBASTE EFFEKTIVASTE OCH BÄSTA SÄTTET ATT JOBBA".
+
+**En agent gör allt, i fyra steg:**
+
+1. **CP säger kör.** Ytor ritas först, utifrån CP:s skärmbild.
+2. **Claude bygger** i en gren och kör bara de prov som ändringen rör.
+3. **Claude mergar själv** när CI är grön. Ingen annan behöver vara med.
+4. **Tåget går av sig självt** 20.00 och deployar det som är grönt. Ramverket får en version per dag (cllp/ops-framework#754).
+
+**Budgeten.** Claudes tid går till kod, skisser och granskning. Allt mekaniskt görs av GPT, mac2023 eller en agent på billigare modell: att lägga in
+main, ompinningar och konflikter som bara gäller versionsnummer och ändringslogg. Claude bevakar inga PR:ar, pollar inga prov och kör ingen kövakt.
+
+⛔ **Avsnittet "DEPLOY TVÅ GÅNGER OM DAGEN" nedan gäller inte längre.** Det står kvar som historik tills det har skrivits om.
+
 ## FÖRST AV ALLT: TAVLAN VISAR VAD DU GÖR, OCH DEV-CHATTEN ÄR DÄR DU ARBETAR. VARJE STEG, VARJE KÖRNING.
 
 CP 2026-11-21, i gruppen Dev: "Alla agenter som jobbar i LIfe Hub och jobbar med ett ärende måste dra ut issues i rätt status så att det syns på
@@ -368,6 +391,8 @@ och läsa, aldrig något att trycka på en knapp för. Blandas de två letar CP 
 en merge-knapp som inte finns.
 
 ## DEPLOY TVÅ GÅNGER OM DAGEN, EFTER GENOMGÅNGEN, OCH I BAKGRUNDEN
+
+> ⛔ **Ersatt 2026-12-15** av UTVECKLINGSPROCESSEN överst i filen: en deploy om dagen, 21.00.
 
 CP 2026-11-22, medan PR 938 deployades: "Vet inte varför vi deployar så ofta och tar tid på det? Är det inte bättre att vi gör klart fler saker
 innan vi kör deploy?" och sedan "Ja, sluta deploya så ofta, låt oss komma vidare istället. Du sitter och väntar på att saker skall ut och rullar
