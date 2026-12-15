@@ -44,6 +44,30 @@ att koncentrera sig på det viktiga och kreativa och mindre tid framför en skä
 
 ---
 
+## ⛔ UTVECKLINGSPROCESSEN: ETT FLÖDE, EN DEPLOY OM DAGEN
+
+CP 2026-12-15: "GÖR EN ORDENTLIG UTVECKLINGSPROCESS. DU KOSTAR MIG PENGAR OCH TID OCH FUCKING MKT TÅLAMOD. JAG VILL HA EN PROCESS NU!"
+
+**Händelsen.** Den 15 december gick halva veckans Claude-budget åt till att vänta på prov, läsa notiser, lägga in main i samma grenar om och om igen och
+skicka MERGA NU i Dev. Fem PR:ar i ramverket bar var sitt versionsnummer, så varje merge gjorde de andra fyra konfliktfyllda, och varje varv tog en timme.
+En deploy beställdes och fick ställas in ("Vi behöver inte deploya nåt om vi har saker kvar"). Det här avsnittet går före allt annat i filen som säger
+något annat om takt, merge, tåg och deploy.
+
+| Steg | Vem | Vad |
+|---|---|---|
+| 1. Beslut | CP | Det CP skriver är en tanke tills CP säger **kör**. Ytor ritas först, utifrån CP:s egen skärmbild, och inget byggs innan skissen har fått ett kör. |
+| 2. Bygg | Claude, eller en agent på billigare modell | En gren och en utkast-PR per ärende. Lokalt körs bara det som ändringen rör: berörda prov, bygget och storlekstaket. |
+| 3. Granska | Claude | En gång per PR, när den är klar. Den som skrev koden granskar den aldrig (regel 9). |
+| 4. Merge | GPT | Grön och granskad: Claude skriver **MERGA NU** i PR:en och sätter `vantar-gpt`. GPT går igenom kön varje halvtimme och mergar. Ingen väntan i chatten. |
+| 5. Ramverket | Den som mergar | Grenarna bär **inget** versionsnummer. Versionen sätts vid merge, och allt som mergats sedan förra publiceringen blir **en** version. Den publiceras en gång per dag, före tåget, och appen pinnas om en gång. |
+| 6. Tåg och deploy | GPT | **En gång om dagen, 21.00**, med allt som är mergat. Det som inte är grönt följer med nästa dag. Inget extratåg och ingen extra deploy utan att CP har bett om det. |
+| 7. Prov och köer | GPT och mac2023 | De äger CI, köerna och körarna. Rött skrivs i Dev med ärendet, och Claude rättar det i nästa arbetspass. |
+
+**Budgeten.** Claudes tid går till kod, skisser och granskning. Allt mekaniskt görs av GPT, mac2023 eller en agent på billigare modell: att lägga in
+main, ompinningar och konflikter som bara gäller versionsnummer och ändringslogg. Claude bevakar inga PR:ar, pollar inga prov och kör ingen kövakt.
+
+⛔ **Avsnittet "DEPLOY TVÅ GÅNGER OM DAGEN" nedan gäller inte längre.** Det står kvar som historik tills det har skrivits om.
+
 ## FÖRST AV ALLT: TAVLAN VISAR VAD DU GÖR, OCH DEV-CHATTEN ÄR DÄR DU ARBETAR. VARJE STEG, VARJE KÖRNING.
 
 CP 2026-11-21, i gruppen Dev: "Alla agenter som jobbar i LIfe Hub och jobbar med ett ärende måste dra ut issues i rätt status så att det syns på
@@ -368,6 +392,8 @@ och läsa, aldrig något att trycka på en knapp för. Blandas de två letar CP 
 en merge-knapp som inte finns.
 
 ## DEPLOY TVÅ GÅNGER OM DAGEN, EFTER GENOMGÅNGEN, OCH I BAKGRUNDEN
+
+> ⛔ **Ersatt 2026-12-15** av UTVECKLINGSPROCESSEN överst i filen: en deploy om dagen, 21.00.
 
 CP 2026-11-22, medan PR 938 deployades: "Vet inte varför vi deployar så ofta och tar tid på det? Är det inte bättre att vi gör klart fler saker
 innan vi kör deploy?" och sedan "Ja, sluta deploya så ofta, låt oss komma vidare istället. Du sitter och väntar på att saker skall ut och rullar
