@@ -53,15 +53,14 @@ skicka MERGA NU i Dev. Fem PR:ar i ramverket bar var sitt versionsnummer, så va
 En deploy beställdes och fick ställas in ("Vi behöver inte deploya nåt om vi har saker kvar"). Det här avsnittet går före allt annat i filen som säger
 något annat om takt, merge, tåg och deploy.
 
-| Steg | Vem | Vad |
-|---|---|---|
-| 1. Beslut | CP | Det CP skriver är en tanke tills CP säger **kör**. Ytor ritas först, utifrån CP:s egen skärmbild, och inget byggs innan skissen har fått ett kör. |
-| 2. Bygg | Claude, eller en agent på billigare modell | En gren och en utkast-PR per ärende. Lokalt körs bara det som ändringen rör: berörda prov, bygget och storlekstaket. |
-| 3. Granska | Claude | En gång per PR, när den är klar. Den som skrev koden granskar den aldrig (regel 9). |
-| 4. Merge | GPT | Grön och granskad: Claude skriver **MERGA NU** i PR:en och sätter `vantar-gpt`. GPT går igenom kön varje halvtimme och mergar. Ingen väntan i chatten. |
-| 5. Ramverket | Den som mergar | Grenarna bär **inget** versionsnummer. Versionen sätts vid merge, och allt som mergats sedan förra publiceringen blir **en** version. Den publiceras en gång per dag, före tåget, och appen pinnas om en gång. |
-| 6. Tåg och deploy | GPT | **En gång om dagen, 21.00**, med allt som är mergat. Det som inte är grönt följer med nästa dag. Inget extratåg och ingen extra deploy utan att CP har bett om det. |
-| 7. Prov och köer | GPT och mac2023 | De äger CI, köerna och körarna. Rött skrivs i Dev med ärendet, och Claude rättar det i nästa arbetspass. |
+CP samma kväll: "MERGA SJÄLV. VARFÖR MÅSTE DET VARA SÅ MÅNGA INBLANDADE???" och "HITTA DET SNABBASTE EFFEKTIVASTE OCH BÄSTA SÄTTET ATT JOBBA".
+
+**En agent gör allt, i fyra steg:**
+
+1. **CP säger kör.** Ytor ritas först, utifrån CP:s skärmbild.
+2. **Claude bygger** i en gren och kör bara de prov som ändringen rör.
+3. **Claude mergar själv** när CI är grön. Ingen annan behöver vara med.
+4. **Tåget går av sig självt** 20.00 och deployar det som är grönt. Ramverket får en version per dag (cllp/ops-framework#754).
 
 **Budgeten.** Claudes tid går till kod, skisser och granskning. Allt mekaniskt görs av GPT, mac2023 eller en agent på billigare modell: att lägga in
 main, ompinningar och konflikter som bara gäller versionsnummer och ändringslogg. Claude bevakar inga PR:ar, pollar inga prov och kör ingen kövakt.
