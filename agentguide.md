@@ -48,7 +48,7 @@ Registrering som online är första kontrollen. Verifiera sedan runnerns faktisk
 
 ## 7. Första leveransen och ömsesidig granskning
 
-Följ arbetsreglernas krav på mätning, prov som fångar felet, utkast och överlämning. Utse en oberoende granskare. Den som skrev rättningen godkänner den inte. Knyt godkännande och CI till aktuell head. Skilj på lokalt provat, granskat, mergat, deployat och verifierat i produktion.
+Följ arbetsreglernas krav på mätning, prov som fångar felet, utkast och överlämning. Granskningsregeln står i [utvecklingen](utveckling.md): små lågriskändringar med prov mergas av agenten själv vid grön snabbkontroll, risk, data, regler, deploy, inloggning, betalning och stora ändringar granskas oberoende före merge. Den som skrev rättningen godkänner den aldrig själv. Knyt godkännande och CI till aktuell head. Skilj på lokalt provat, granskat, mergat, deployat och verifierat i produktion.
 
 För merge, tåg, deploy och butiksinlämning gäller det aktuella mandatet och respektive repos driftguide. En tillgänglig API-nyckel eller runner är inte i sig ett mandat. Samordna så att två operatörer inte startar samma leverans.
 
