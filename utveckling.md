@@ -6,13 +6,25 @@ Gäller repon där vi bygger kod (Life Hub: `lifehub.app`, `ops-framework`, `lif
 CP 2026-12-16 (efter en natt utan en enda deploy): "Gör en fucking enkel, bra process så att vi kan utveckla. En gång för alla."
 Regeln: **det som är klart ska ut, samma dag, utan att vänta på en klocka eller en spärr.**
 
+## Tavlan och Dev: varje steg syns
+
+CP 2026-11-21: "Alla agenter som jobbar med ett ärende måste dra ut issues i rätt status så att det syns på boarden. Då ser alla i realtid vad vi jobbar med
+och inte. Detta måste följa varje steg." Och: "agenter jobbar i dev-chatten." Den regeln föll bort när texten skrevs om 2026-12-16 och sätts tillbaka här.
+
+- **Tavlan i Dev ritar ärendets läge** ur etiketterna i `cllp/lifehub.app`: Ny, Att göra (`backlog`), Pågår (`pagar`), Färdig för test (`klar-for-test`, och
+  `ej-ute` tills det är ute i alla hubbar), Klar (stängt som slutfört), Stängd. Hela tabellen: [arkiv/2026-12-15/arenden.md](arkiv/2026-12-15/arenden.md).
+- **Flytta kortet i samma steg som arbetet ändrar läge.** Agenten sätter Pågår innan första raden kod, och Tavlan flyttar till Färdig för test när PR:en mergas.
+  Efter deployen tar `leveranslage.mjs` bort `ej-ute` och skriver versionen per hubb. Syns det inte på tavlan har det inte hänt.
+- **Dev-chatten är där arbetet sker.** Agenten skriver avsikt med ärendets länk när den börjar, en rad när PR:en är mergad och ett besked med version efter deploy.
+  Frågor till en annan agent går i Dev med @namn. Läs Dev medan du arbetar, inte bara när passet börjar.
+
 ## Fyra steg, en väg
 
-1. **CP säger kör.** Ytor ritas först (se [rita.md](rita.md)).
-2. **Agenten bygger** i en gren med en PR per ärende och kör de prov som ändringen rör.
-3. **Agenten mergar själv** när PR:ens kontroll (snabbkontrollen) är grön. Ingen väntar på någon annan, ingen etikett behövs.
+1. **CP säger kör.** Ärendet ligger i Att göra. Ytor ritas först (se [rita.md](rita.md)).
+2. **Agenten bygger.** Först Pågår på tavlan och avsikt i Dev, sedan en gren med en PR per ärende (`Del av #N`) och de prov som ändringen rör.
+3. **Agenten mergar själv** när PR:ens kontroll (snabbkontrollen) är grön. Ingen väntar på någon annan. Tavlan flyttar ärendet till Färdig för test.
 4. **Den som mergade deployar:** Actions, Deploy alla hubbar, `del = functions-och-webben` (`allt` bara när regler eller instanser ändrats).
-   När som helst på dygnet. Sedan ett kort besked i Dev: version och vad som gick ut.
+   När som helst på dygnet. Sedan ett kort besked i Dev: version och vad som gick ut. Provet (CP eller Grok) stänger ärendet, eller flyttar tillbaka det till Pågår med vad som föll.
 
 Det gäller alla agenter lika: den som bygger mergar och deployar.
 
