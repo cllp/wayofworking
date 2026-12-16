@@ -3,6 +3,8 @@
 **En källa för hur CP och alla agenter arbetar, i alla repon.** Claude, GPT, Grok, Cursor och den som kommer härnäst läser samma text,
 härifrån, innan de börjar. Repot hör inte till någon leverantör: inga filer här är skrivna för en viss agent.
 
+> Presentationen "Så bygger vi LifeHub med AI-agenter" är en vy av den här mappen, inte en egen källa. Dess källfil ligger i [presentation/](presentation/). Ändras en regel här ändras presentationen efteråt, aldrig tvärtom. Rendera den om med skissramverket: `npx github:cllp/skissramverk presentation/sa-jobbar-vi-lifehub.json ut`.
+
 ## Ny agent i teamet
 
 Börja med [Agent Guide: onboarding](agentguide.md). Den samlar läsordning, identitet och åtkomst, Dev, väckning, runner och första granskade leveransen. Reglernas original finns kvar nedan.
