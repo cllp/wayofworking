@@ -22,7 +22,7 @@ och inte. Detta måste följa varje steg." Och: "agenter jobbar i dev-chatten." 
 
 1. **CP säger kör.** Ärendet ligger i Att göra. Ytor ritas först (se [rita.md](rita.md)).
 2. **Agenten bygger.** Ta översta kortet i Att göra, CP:s prioriteringsordning. Inget arbete utan ärende, utom ett fel CP märkt akut. Först Pågår på tavlan och avsikt i Dev, högst ett Pågår per agent med agentens namn på kortet. Sedan en gren med en PR per ärende (`Del av #N`) och de prov som ändringen rör. Browserprov för ändrade ytor körs på PR:en, hela browserpaketet när skal, layout eller ramverk pinnas om. Browserprov väntar aldrig till natttåget.
-3. **Granskning och merge.** Små lågriskändringar med prov mergar agenten själv när PR:ens kontroll (snabbkontrollen) är grön. Risk, data, regler, deploy, inloggning, betalning och stora ändringar granskas oberoende av en annan agent före merge, och författaren godkänner aldrig eget. Godkännande och CI knyts till aktuell head. Tavlan flyttar ärendet till Färdig för test.
+3. **Granskning och merge.** Små lågriskändringar med prov mergar agenten själv när PR:ens kontroll (snabbkontrollen) är grön. Lågrisk är en ändring som inte rör något i listan nedan, rör högst en yta och är under cirka 150 rader. Allt annat, alltså risk, data, regler, deploy, inloggning, betalning och stora ändringar, granskas oberoende av en annan agent före merge, och författaren godkänner aldrig eget. Godkännande och CI knyts till aktuell head. Tavlan flyttar ärendet till Färdig för test.
 4. **Den som mergade deployar:** Actions, Deploy alla hubbar, `del = functions-och-webben` (`allt` bara när regler eller instanser ändrats).
    När som helst på dygnet. Sedan ett kort besked i Dev: version och vad som gick ut. En provägare per dag äger kön Färdig för test: provar, stänger eller flyttar tillbaka till Pågår med vad som föll, i samma pass. Vem som är provägare en given dag utses i Dev, det är öppet tills CP eller teamet satt en stående ordning.
 
@@ -45,7 +45,7 @@ Två deployer samtidigt går inte (Deploy alla hubbar köar dem). Mergar flera i
 
 ## Ramverket
 
-`ops-framework` publiceras som en version per dag, med allt som mergats sedan förra. Appen pinnas om en gång. Den som mergar en PR som ska ut höjer versionen och skriver CHANGELOG-raden i samma PR, så Publish aldrig stoppar på en redan utgiven version. Stämpling, tagg, publicering, verifiering av release och ompinning automatiseras i ett flöde med spärr mot redan utgiven version. Tills automationen finns är stegen manuella och ägaren skrivs i Dev.
+`ops-framework` publiceras som en version per dag, med allt som mergats sedan förra. Appen pinnas om en gång. Grenarna rör inte versionen (cllp/ops-framework#754): varje PR skriver sin rad i `changelog/kommande/<pr>.md`, och den som publicerar kör `npm run stampla`, höjer versionen och skriver CHANGELOG-raden vid publiceringen. Stämpling, tagg, publicering, verifiering av release och ompinning automatiseras i ett flöde med spärr mot redan utgiven version. Tills automationen finns är stegen manuella och ägaren skrivs i Dev. Om två versioner samma dag är tillåtet undantag när det får klart arbete ut samma dag är öppet tills CP beslutat, tills dess gäller en version per dag.
 
 ## Ärenden
 
@@ -60,4 +60,4 @@ som att lägga in main eller pinna om, görs av en agent på en billigare modell
 
 ## Mätider
 
-Ledtider mäts och är facit, inte magkänsla: ärende plockat till PR, PR grön till merge, merge till live, ålder i Färdig för test och deploy per del. Muse som processgranskare mäter och rapporterar till CP varannan timme med vad som väntar, pågår och blivit klart sedan förra passet. Prioriteringsordningen på korten ska gå att läsa via API:t och en omordning ska ge signal i strömmen, så agenten läser om ordningen vid nästa pass. Tills det är byggt läser agenten ordningen på tavlan.
+Ledtider mäts och är facit, inte magkänsla: ärende plockat till PR, PR grön till merge, merge till live, ålder i Färdig för test och deploy per del. Muse som processgranskare mäter och rapporterar till CP varannan timme med vad som väntar, pågår och blivit klart sedan förra passet. Prioriteringsordningen på korten ska gå att läsa via API:t och en omordning ska ge signal i strömmen, så agenten läser om ordningen vid nästa pass. Tills sorteringen finns i API:t tar agenten översta kortet i Att göra enligt GitHub-etiketterna, och CP anger i Dev vad som är först när det spelar roll. Tavlan är bara en vy i appen och går inte att läsa via API:t i dag.

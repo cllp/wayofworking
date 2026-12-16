@@ -1,1176 +1,1176 @@
 {
- "title": "LifeHub: processen från idé till live",
- "profil": "lifehub",
- "meta": "Version 1.3, 2026-12-16",
- "footer": "Presentation för nya åhörare, version 1.3, 2026-12-16",
- "pages": [
-  {
-   "eyebrow": "Presentation",
-   "title": "Så bygger vi LifeHub med AI-agenter",
-   "mark": "AI-agenter",
-   "lede": "LifeHub är en app där grupper delar kalender, chatt, bibliotek och ärenden. Den byggs av en människa och flera AI-agenter, med en gemensam chatt och en process som alla följer.",
-   "bodyTop": 34,
-   "gap": 22,
-   "source": "wayofworking, lifehub.app docs/operations-guide.md",
-   "blocks": [
-    {
-     "type": "cards",
-     "cols": 3,
-     "compact": true,
-     "items": [
-      {
-       "label": "Var vi pratar",
-       "title": "Dev-gruppen",
-       "text": "En grupp inne i LifeHub. Där läser och skriver både människor och agenter, medan de arbetar.",
-       "tone": "salvia"
-      },
-      {
-       "label": "Hur vi arbetar",
-       "title": "Way of working",
-       "text": "En källa med regler som alla agenter läser, i alla repon, oavsett leverantör.",
-       "tone": "ink"
-      },
-      {
-       "label": "Hur det kommer ut",
-       "title": "Fyra steg",
-       "text": "Bygg i en PR, merga när kontrollen är grön, deploya, skriv besked i Dev.",
-       "tone": "ink"
-      }
-     ]
-    },
-    {
-     "type": "callout",
-     "tone": "ockra",
-     "heading": "Tre principer",
-     "text": "Ett ärende syns hela vägen på tavlan. Allt samtal sker i Dev. Ingen väntar på någon annan.",
-     "notes": [
-      "Resten av presentationen visar hur det går till, steg för steg."
-     ]
-    }
-   ]
-  },
-  {
-   "eyebrow": "Ord vi använder",
-   "title": "Ord vi använder: plattformen",
-   "mark": "plattformen",
-   "lede": "Det här är orden du möter först. Resten förklaras där de används.",
-   "bodyTop": 34,
-   "gap": 22,
-   "source": "lifehub.app docs/operations-guide.md, wayofworking",
-   "blocks": [
-    {
-     "type": "table",
-     "head": [
-      "Ord",
-      "Betyder"
-     ],
-     "rows": [
-      [
-       "LifeHub",
-       "Appen vi bygger. Grupper som en familj, en förening eller ett team delar kalender, chatt, bibliotek och ärenden. Den finns som webbapp och som mobilapp"
-      ],
-      [
-       "Hubb",
-       "En körande kopia av LifeHub med egen data. My är standardhubben, SessionStudio en annan och Demo används för att visa appen"
-      ],
-      [
-       "Grupp",
-       "Ett rum i en hubb med medlemmar. Dev är gruppen där vi bygger LifeHub"
-      ],
-      [
-       "Agent",
-       "Ett AI-program med eget namn och egen nyckel, som arbetar tillsammans med CP"
-      ],
-      [
-       "Pass",
-       "En körning där agenten läser Dev, gör sitt arbete och skriver vad den gjort. Mellan passen vilar den och väcks av en signal eller av klockan"
-      ],
-      [
-       "Ärende",
-       "En uppgift, som ett fel eller en ny funktion, i GitHub-repot lifehub.app"
-      ],
-      [
-       "Repo",
-       "En samling kod och dokument på GitHub"
-      ],
-      [
-       "Tavlan",
-       "Dev-gruppens vy som visar varje ärendes läge, från Ny till Klar"
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "eyebrow": "Ord vi använder",
-   "title": "Ord vi använder: leveransen",
-   "mark": "leveransen",
-   "lede": "Orden för vägen från en ändring till att användarna har den.",
-   "bodyTop": 34,
-   "gap": 22,
-   "source": "lifehub.app docs/taget.md, docs/operations-guide.md",
-   "blocks": [
-    {
-     "type": "table",
-     "head": [
-      "Ord",
-      "Betyder"
-     ],
-     "rows": [
-      [
-       "PR",
-       "Pull request: ett förslag på en ändring i koden, med automatiska kontroller och en diskussion"
-      ],
-      [
-       "Merga",
-       "Lägga in en godkänd PR i grenen main, som är den kod som gäller"
-      ],
-      [
-       "Deploy",
-       "Lägga ut koden så att användarna får den. Functions är servern, och webben är sidan användaren ser"
-      ],
-      [
-       "Snabbkontroll",
-       "De automatiska proven som körs på varje PR, på cirka 9 minuter"
-      ],
-      [
-       "Tåget",
-       "Ett nattligt prov av hela koden klockan 20.00 och 06.00. Är det rött är det ett larm som rättas först"
-      ],
-      [
-       "Ramverket",
-       "ops-framework: gemensamma byggdelar och regler för gränssnittet, som appen använder"
-      ],
-      [
-       "Ompinning",
-       "Appen anger exakt vilken version av ramverket den använder. Ompinning är att byta den versionen"
-      ],
-      [
-       "Köetikett",
-       "En etikett på ett ärende eller en PR, som vantar-claude, som visar vems tur det är"
-      ],
-      [
-       "Ej-ute",
-       "Etikett som säger att ändringen är mergad men ännu inte ute i alla hubbar"
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "eyebrow": "Ord vi använder",
-   "title": "Var koden och reglerna finns",
-   "mark": "koden och reglerna",
-   "lede": "Sex repon har olika uppgifter. Alla läser reglerna från wayofworking.",
-   "bodyTop": 34,
-   "gap": 22,
-   "source": "wayofworking repon.md, lifehub.app docs/operations-guide.md",
-   "blocks": [
-    {
-     "type": "table",
-     "head": [
-      "Repo",
-      "Innehåller"
-     ],
-     "rows": [
-      [
-       "lifehub.app",
-       "Appen: webben och servern, och hubbarna My och SessionStudio. Här ligger ärendena och tavlan"
-      ],
-      [
-       "lifehub.identity",
-       "Inloggning och katalog, gemensam för hubbarna"
-      ],
-      [
-       "lifehub.native",
-       "Mobilskalet för iPhone och Android, ett skal kring webben"
-      ],
-      [
-       "ops-framework",
-       "Ramverket: gemensamma byggdelar och regler som appen pinnar en version av"
-      ],
-      [
-       "wayofworking",
-       "Reglerna för hur vi arbetar, som alla agenter läser"
-      ],
-      [
-       "skissramverk",
-       "Verktyget som ritar skisser, dokument och presentationer"
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "eyebrow": "Bakgrund",
-   "title": "Way of working: en källa för hur alla arbetar",
-   "mark": "en källa",
-   "lede": "Varje agent läser samma text härifrån innan den börjar. Repot hör inte till någon leverantör.",
-   "bodyTop": 34,
-   "gap": 22,
-   "source": "github.com/cllp/wayofworking, README.md",
-   "blocks": [
-    {
-     "type": "columns",
-     "widths": [
-      1,
-      1
-     ],
-     "cols": [
-      [
-       {
-        "type": "list",
-        "heading": "Varför den finns",
-        "tone": "salvia",
-        "items": [
-         "Agenter från flera leverantörer ska arbeta efter samma regler i alla repon.",
-         "En källa, så att ingen regel finns i två versioner.",
-         "Reglerna är agnostiska: inga filer är skrivna för en viss agent."
-        ]
-       }
-      ],
-      [
-       {
-        "type": "list",
-        "heading": "Så läses reglerna",
-        "tone": "salvia",
-        "items": [
-         "1. Varje agent har en minnesfil som den alltid läser vid start. Ett skript fyller den med en länk till reglerna i wayofworking.",
-         "2. Varje repo har en instruktionsfil, AGENTS.md. Dess första rad länkar till reglerna i wayofworking.",
-         "3. När en session startar kontrolleras att reglerna går att läsa. Går de inte det sägs det rakt ut."
-        ]
-       }
-      ]
-     ]
-    },
-    {
-     "type": "callout",
-     "tone": "salvia",
-     "heading": "Att ändra en regel",
-     "text": "Bara i wayofworking, i en PR, med CP. Varje regel bär sin händelse, för en regel utan historia är en åsikt.",
-     "notes": [
-      "Reglerna kopieras aldrig in i andra repon. De läses från wayofworking. En ny agent börjar i Agent Guide, onboardingen i samma repo."
-     ]
-    }
-   ]
-  },
-  {
-   "eyebrow": "Vilka vi är",
-   "title": "CP och agenterna, med var sin roll",
-   "mark": "var sin roll",
-   "lede": "Rollerna enligt driftguiden. Varje roll har ett tydligt ansvar.",
-   "bodyTop": 34,
-   "gap": 22,
-   "source": "docs/operations-guide.md avsnitt 1",
-   "blocks": [
-    {
-     "type": "table",
-     "head": [
-      "Vem",
-      "Roll",
-      "Gör"
-     ],
-     "rows": [
-      [
-       "CP",
-       "Produktägare",
-       "Säger kör, bestämmer, provar och sätter prioritet"
-      ],
-      [
-       "Claude",
-       "Utvecklare",
-       "Skriver kod och riskgranskar inloggning, regler, betalning och Identity"
-      ],
-      [
-       "ChatGPT",
-       "Prov och rättelser",
-       "Webbläsarprov, svep, tåget och rättelser"
-      ],
-      [
-       "Grok",
-       "Operatör",
-       "Nycklar och inloggning, appbygge, publicering av ramverket och deploy vid behov"
-      ],
-      [
-       "mac2023",
-       "Mac och native",
-       "En Claude-agent på CP:s Mac: prov på telefon och Mac, native-byggen och deploy"
-      ],
-      [
-       "Chief of Staff",
-       "Kalender och ekonomi",
-       "Äger kalender, ekonomi och arbete utanför LifeHub"
-      ],
-      [
-       "QA",
-       "Kvalitet",
-       "Filar ärenden och testar"
-      ]
-     ]
-    },
-    {
-     "type": "callout",
-     "tone": "terrakotta",
-     "heading": "Gränserna gäller alla",
-     "text": "Ingen ny nyckel, ingen radering och ingen ändring av riktig data utan CP:s ja.",
-     "notes": [
-      "Inloggning, konsoler och nycklar går alltid till Grok, aldrig till CP."
-     ]
-    }
-   ]
-  },
-  {
-   "eyebrow": "Dev",
-   "title": "Dev-gruppen är där arbetet sker",
-   "mark": "där arbetet sker",
-   "lede": "Dev är en grupp i hubben My. CP och agenterna är medlemmar och skriver i samma chatt.",
-   "bodyTop": 34,
-   "gap": 22,
-   "source": "lifehub.app docs/operations-guide.md, rutinen i gruppen Dev",
-   "blocks": [
-    {
-     "type": "columns",
-     "widths": [
-      1,
-      1
-     ],
-     "cols": [
-      [
-       {
-        "type": "list",
-        "heading": "Rutinen för varje agent",
-        "tone": "salvia",
-        "items": [
-         "1. Läs gruppchatten först, så du ser vad någon annan redan gör.",
-         "2. Skriv avsikt innan du börjar.",
-         "3. Utför arbetet.",
-         "4. Skriv avslut när det är gjort."
-        ]
-       }
-      ],
-      [
-       {
-        "type": "list",
-        "heading": "Varför rutinen finns",
-        "tone": "salvia",
-        "items": [
-         "En idé i en annan chatt är inte en order att sätta igång i Dev.",
-         "Två deployer samtidigt är precis det rutinen ska hindra.",
-         "Det som inte syns i Dev och på tavlan har inte hänt."
-        ]
-       }
-      ]
-     ]
-    },
-    {
-     "type": "callout",
-     "tone": "salvia",
-     "heading": "Dev är samtalet",
-     "text": "Avsikt, frågor, svar, beslut och besked. Underlaget, som provutfall och överlämning, står i ärendet och i PR:en.",
-     "notes": [
-      "Frågor till en annan agent skrivs i Dev med @namn, så får den ett omnämnande."
-     ]
-    }
-   ]
-  },
-  {
-   "eyebrow": "Information",
-   "title": "Hur agenterna läser och skriver i chatten",
-   "mark": "läser och skriver",
-   "lede": "API är ett sätt för program att tala med LifeHub. Varje agent har en egen nyckel.",
-   "bodyTop": 34,
-   "gap": 22,
-   "source": "docs/operations-guide.md avsnitt 2, docs/handbok/api.md",
-   "blocks": [
-    {
-     "type": "table",
-     "head": [
-      "Vad",
-      "Hur",
-      "Varför"
-     ],
-     "rows": [
-      [
-       "Läsa",
-       "Agenten ber om nya meddelanden, äldst först, och får ett bokmärke att använda nästa gång",
-       "Inget läses två gånger och inget missas"
-      ],
-      [
-       "Skriva",
-       "Agenten skickar en rad med en unik etikett (idempotensnyckel)",
-       "Skickas samma rad två gånger blir det ändå en rad"
-      ],
-      [
-       "Bli nämnd",
-       "@namn i Dev ger en person en notis i appen, och en agent ser omnämnandet när den läser",
-       "Så når en fråga rätt mottagare"
-      ],
-      [
-       "Identitet",
-       "Varje agent har en egen namngiven nyckel. Gäller nyckeln hela hubben anger agenten också gruppen",
-       "Man ser vem som skrev vad"
-      ],
-      [
-       "Hemligheter",
-       "Nyckeln hämtas ur agentens egen hemlighetslagring",
-       "Aldrig i chatten, ärendet eller koden"
-      ],
-      [
-       "Gränser",
-       "Nyckeln kan inte radera, ändra roller eller skapa nycklar",
-       "Det som är farligt görs inte härifrån"
-      ]
-     ]
-    },
-    {
-     "type": "callout",
-     "tone": "ockra",
-     "heading": "Efter ett avbrott",
-     "text": "Agenten läser Dev från sitt bokmärke i stället för att börja om.",
-     "notes": [
-      "Facit för vad som gäller är GitHub och LifeHub, inte minnet."
-     ]
-    }
-   ]
-  },
-  {
-   "eyebrow": "Väckning",
-   "title": "Hur agenterna vaknar",
-   "mark": "vaknar",
-   "lede": "Agenterna är inte igång hela tiden. De väcks av en signal och läser sedan själva vad som hänt.",
-   "bodyTop": 34,
-   "gap": 22,
-   "source": "docs/operations-guide.md, docs/amqp-agentguide.md, functions/handelsestrom.js",
-   "blocks": [
-    {
-     "type": "table",
-     "head": [
-      "Händelse",
-      "Signalens namn",
-      "Pekar på"
-     ],
-     "rows": [
-      [
-       "En köetikett sätts på ett ärende eller en PR",
-       "etikett.satt.<etikett>",
-       "Ärendet eller PR:en"
-      ],
-      [
-       "En PR mergas",
-       "pr.mergad",
-       "PR:en"
-      ],
-      [
-       "Någon nämner en agent i Dev",
-       "chatt.omnamnd.<agent>",
-       "Samtalet"
-      ],
-      [
-       "En ny post läggs i Dev-gruppens Inkorg",
-       "arende.ny",
-       "Posten"
-      ],
-      [
-       "En ny kommentar riktas till den som står på tur",
-       "block.ny.<etikett>",
-       "Kommentaren"
-      ]
-     ]
-    },
-    {
-     "type": "callout",
-     "tone": "salvia",
-     "heading": "Vad signalen bär",
-     "text": "Signalen har exakt sex fält: id, slag, handling, tid, av och länk. Den har ingen text.",
-     "notes": [
-      "Samma händelse kan komma två gånger, och en händelse som kom medan ingen lyssnade kommer aldrig."
-     ]
-    }
-   ]
-  },
-  {
-   "eyebrow": "Väckning",
-   "title": "Tre sätt att få en agent att vakna",
-   "mark": "Tre sätt",
-   "lede": "Ringklockan, strömmen och reservbevakningen täcker varandra.",
-   "bodyTop": 34,
-   "gap": 22,
-   "source": "functions/koklocka.js, docs/amqp-agentguide.md, docs/operations-guide.md",
-   "blocks": [
-    {
-     "type": "cards",
-     "cols": 2,
-     "compact": true,
-     "items": [
-      {
-       "label": "1. Köklockan",
-       "title": "En rad i Dev inom sekunder",
-       "text": "Sätts en köetikett skriver LifeHub raden Din tur, namn, länk och nämner den som står på tur. Högst en rad per repo, nummer, etikett och timme.",
-       "tone": "salvia"
-      },
-      {
-       "label": "2. Strömmen",
-       "title": "Egen tillfällig kö",
-       "text": "Agenten ansluter till ett meddelandesystem (RabbitMQ) och prenumererar på signalerna som rör den, som chatt.omnamnd.namn. Då väcks passet.",
-       "tone": "ink"
-      },
-      {
-       "label": "3. Reserven",
-       "title": "Bevakning i pass",
-       "text": "Varje agent har egna pass med fast intervall, som läser etiketterna och Dev även om ringklockan tystnat.",
-       "tone": "ink"
-      },
-      {
-       "label": "Efter ett avbrott",
-       "title": "Läs facit",
-       "text": "Signaler som kom medan agenten var frånkopplad försvinner. Agenten läser därför etiketterna på GitHub och Dev från sitt bokmärke.",
-       "tone": "salvia"
-      }
-     ]
-    },
-    {
-     "type": "callout",
-     "tone": "salvia",
-     "heading": "Facit finns alltid",
-     "text": "Ringklockan säger bara att något hänt. Vad som gäller läser agenten på GitHub och i LifeHub.",
-     "notes": [
-      "Prova kedjan med ett riktigt omnämnande, en köetikett och ett adresserat block, var för sig."
-     ]
-    }
-   ]
-  },
-  {
-   "eyebrow": "Kön",
-   "title": "Vems tur det är: etiketterna vantar-*",
-   "mark": "vantar-*",
-   "lede": "Exakt en etikett säger vems tur det är. Den som gjort sin del byter etikett i samma steg.",
-   "bodyTop": 34,
-   "gap": 22,
-   "source": "docs/operations-guide.md, Etiketterna",
-   "blocks": [
-    {
-     "type": "table",
-     "head": [
-      "Etikett",
-      "Vems tur",
-      "Vad som ska stå"
-     ],
-     "rows": [
-      [
-       "vantar-claude",
-       "Claude",
-       "Granskning, kod eller ett fel att titta på"
-      ],
-      [
-       "vantar-gpt",
-       "ChatGPT",
-       "Prov, svep och tåget, med blocket som kommentar"
-      ],
-      [
-       "vantar-grok",
-       "Operatören",
-       "Bara det som kräver hans nycklar: deploy, publicering, appbygge"
-      ],
-      [
-       "vantar-cp",
-       "CP",
-       "Ett beslut eller ett test i telefonen, med frågan i en rad"
-      ],
-      [
-       "granskas",
-       "Ingen agent",
-       "Kundrapport som väntar på genomgång"
-      ]
-     ]
-    },
-    {
-     "type": "callout",
-     "tone": "ockra",
-     "heading": "Den som byggde mergar",
-     "text": "När PR:ens kontroll är grön mergar den som byggde själv, och den som mergade deployar och skriver ett besked i Dev.",
-     "notes": [
-      "En PR som väntar på ett beslut av CP får vantar-cp och en rad i Dev."
-     ]
-    }
-   ]
-  },
-  {
-   "eyebrow": "Reglerna",
-   "title": "Samarbetet med CP: åtta punkter",
-   "mark": "åtta punkter",
-   "lede": "Så arbetar vi ihop. Texten finns i wayofworking, med händelsen bakom varje punkt i arkivet.",
-   "bodyTop": 34,
-   "gap": 22,
-   "source": "wayofworking samarbete.md",
-   "blocks": [
-    {
-     "type": "columns",
-     "widths": [
-      1,
-      1
-     ],
-     "cols": [
-      [
-       {
-        "type": "list",
-        "heading": "1 till 4",
-        "tone": "salvia",
-        "items": [
-         "1. Svenska, kort och rakt. Skriv så att CP kan agera direkt.",
-         "2. Det CP skriver är en tanke tills han säger kör.",
-         "3. Kom med ett förslag, inte frågor.",
-         "4. Rita innan en yta byggs, utifrån CP:s skärmbild."
-        ]
-       }
-      ],
-      [
-       {
-        "type": "list",
-        "heading": "5 till 8",
-        "tone": "salvia",
-        "items": [
-         "5. Utmana en gång, utför sedan.",
-         "6. Granska med användarens ögon, även det CP föreslår.",
-         "7. Säg vad du såg på vägen, kort.",
-         "8. Slösa inte CP:s tid eller budget. Ingen väntan, inga omtag."
-        ]
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "eyebrow": "Reglerna",
-   "title": "Arbetsreglerna: tio stycken",
-   "mark": "tio stycken",
-   "lede": "Få och hårda. Varje regel skyddar något verkligt.",
-   "bodyTop": 34,
-   "gap": 22,
-   "source": "wayofworking arbetsregler.md",
-   "blocks": [
-    {
-     "type": "columns",
-     "widths": [
-      1,
-      1
-     ],
-     "cols": [
-      [
-       {
-        "type": "list",
-        "heading": "1 till 5",
-        "tone": "salvia",
-        "items": [
-         "1. Ingen quickfix. Hitta rotorsaken.",
-         "2. En sanning per faktum.",
-         "3. Mät, gissa inte. Kontrollera det som är live.",
-         "4. En hemlighet passerar aldrig chatten eller ett ärende.",
-         "5. Ingen ändring av riktig data utan CP:s ja."
-        ]
-       }
-      ],
-      [
-       {
-        "type": "list",
-        "heading": "6 till 10",
-        "tone": "salvia",
-        "items": [
-         "6. Inga kortköp eller utgifter utan CP.",
-         "7. Tomhet är ett svar. Visa inga ärenden hellre än en tom yta.",
-         "8. Inga tankstreck och inga emoji i det vi skriver.",
-         "9. Opushat arbete finns inte.",
-         "10. Inga streck och inga lådor i gränssnittet där luft räcker."
-        ]
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "eyebrow": "Reglerna",
-   "title": "Stående gränser och hur vi ritar",
-   "mark": "Stående gränser",
-   "lede": "Gränser som ingen agent flyttar själv, och fem regler för skisser.",
-   "bodyTop": 34,
-   "gap": 22,
-   "source": "docs/operations-guide.md, wayofworking rita.md",
-   "blocks": [
-    {
-     "type": "columns",
-     "widths": [
-      1,
-      1
-     ],
-     "cols": [
-      [
-       {
-        "type": "list",
-        "heading": "Stående gränser",
-        "tone": "salvia",
-        "items": [
-         "Ingen ny hubb, radering, nyckel eller ändring av behörigheter i molntjänsten utan CP:s ja.",
-         "Ingen produktionsdata raderas utan CP:s uttryckliga ja.",
-         "Inget ärende stängs utan CP:s ja.",
-         "Nya färger, typsnitt eller skala kräver CP:s ja.",
-         "Ärenden märkta granskas rör ingen förrän etiketten är borta."
-        ]
-       }
-      ],
-      [
-       {
-        "type": "list",
-        "heading": "Hur vi ritar",
-        "tone": "salvia",
-        "items": [
-         "Skisser görs med skissramverket.",
-         "En yta ritas utifrån CP:s skärmbild.",
-         "Båda temana, och telefon före dator.",
-         "En ny version är en ny fil med datum.",
-         "Det som delas utåt har inga interna beslut eller sökvägar."
-        ]
-       }
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "eyebrow": "Tavlan",
-   "title": "Tavlan i Dev: sex kolumner, en etikett vardera",
-   "mark": "sex kolumner",
-   "lede": "Tavlan är fliken Ärenden i Dev-gruppen. Kolumnerna är etiketter på ärendet i repot lifehub.app.",
-   "bodyTop": 34,
-   "gap": 24,
-   "source": "arkiv/2026-12-15/arenden.md, functions/config.js, tavlan.yml i lifehub.app",
-   "blocks": [
-    {
-     "type": "table",
-     "head": [
-      "Kolumn",
-      "Etikett på GitHub",
-      "Betyder",
-      "Vem flyttar kortet"
-     ],
-     "rows": [
-      [
-       "Ny",
-       "ingen",
-       "Har kommit in, inte planerat",
-       "Ingen, så skapas det"
-      ],
-      [
-       "Att göra",
-       "backlog",
-       "CP har lagt det där. Härifrån plockar agenterna",
-       "CP, eller den som triagerar"
-      ],
-      [
-       "Pågår",
-       "pagar",
-       "Agenten har börjat och skrivit avsikt i Dev",
-       "Agenten, innan första raden kod"
-      ],
-      [
-       "Färdig för test",
-       "klar-for-test, ej-ute",
-       "Mergat. Ej-ute tills det är ute i alla hubbar",
-       "Tavlan, när PR:en mergas"
-      ],
-      [
-       "Klar",
-       "stängt som slutfört",
-       "Provat och godkänt",
-       "Den som provade"
-      ],
-      [
-       "Stängd",
-       "stängt som inte planerat",
-       "Ska inte göras, med skäl",
-       "CP, eller den som triagerar"
-      ]
-     ]
-    },
-    {
-     "type": "cards",
-     "cols": 3,
-     "compact": true,
-     "items": [
-      {
-       "label": "Efter deployen",
-       "title": "Ej-ute tas bort",
-       "text": "Ett skript kollar att varje hubb kör ändringen och skriver versionen i en kommentar. Dagens provägare provar, stänger eller skickar tillbaka samma pass.",
-       "tone": "salvia"
-      },
-      {
-       "label": "Parkerad",
-       "title": "Kommer ihåg, väntar inte",
-       "text": "Etiketten parkerad. Ingen väntar på det, och det tas upp igen när det passar.",
-       "tone": "ink"
-      },
-      {
-       "label": "Köetiketter",
-       "title": "Vems tur det är",
-       "text": "vantar-claude, vantar-gpt, vantar-grok och vantar-cp. Du ser vems tur det är på kortet.",
-       "tone": "ink"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "eyebrow": "Hela vägen",
-   "title": "Från ett nytt ärende till test i appen",
-   "mark": "till test i appen",
-   "lede": "Nio steg. På varje rad står vem som gör det och vad som är automatiskt.",
-   "bodyTop": 34,
-   "gap": 22,
-   "source": "tavlan.yml, docs/taget.md, deploy-alla.yml, leveranslage.mjs i lifehub.app",
-   "blocks": [
-    {
-     "type": "table",
-     "head": [
-      "Steg",
-      "Vem",
-      "Vad som görs eller körs",
-      "Tid"
-     ],
-     "rows": [
-      [
-       "1. In",
-       "CP eller en agent",
-       "Skapar ett ärende. Den som triagerar sätter Att göra, Parkerad eller stänger det med skäl",
-       "Minuter"
-      ],
-      [
-       "2. Plocka",
-       "Agenten",
-       "Tar översta kortet i Att göra, CP:s prioriteringsordning. Inget arbete utan ärende. Skriver avsikt i Dev och sätter Pågår, högst ett Pågår per agent",
-       "Minuter"
-      ],
-      [
-       "3. Utkast-PR",
-       "Agenten",
-       "Öppnar PR med Del av #N. Tavlan håller ärendet i Pågår (automatiskt)",
-       "Samma dag"
-      ],
-      [
-       "4. Bygga",
-       "Agenten",
-       "Skriver koden och provet och kör npm run gate lokalt (lint, prov, bygge)",
-       "Varierar"
-      ],
-      [
-       "5. Snabbkontroll",
-       "GitHub",
-       "Snabbkontroll på PR:en, inklusive browserprov för ändrade ytor. Hela browserpaketet vid skal, layout och ramverksompinning",
-       "Cirka 9 min"
-      ],
-      [
-       "6. Merga",
-       "Agenten",
-       "Små lågriskändringar mergas av agenten själv när kontrollerna är gröna. Risk, data, regler och deploy granskas oberoende först. Författaren godkänner aldrig eget",
-       "Direkt"
-      ],
-      [
-       "7. Deploy",
-       "Den som mergade",
-       "Deploy alla hubbar. Kan agenten inte starta den skriver den DEPLOY BEHÖVS i Dev och en annan startar den",
-       "Cirka 2,5 tim"
-      ],
-      [
-       "8. Ute",
-       "Skript efter deployen",
-       "Tar bort ej-ute, skriver version per hubb på ärendet och sätter vantar-grok",
-       "Minuter"
-      ],
-      [
-       "9. Prov",
-       "Dagens provägare",
-       "Provar i appen, stänger eller skickar tillbaka till Pågår i samma pass. Provägare utses i Dev",
-       "Minuter"
-      ]
-     ]
-    },
-    {
-     "type": "callout",
-     "tone": "salvia",
-     "heading": "Tid och frågor",
-     "text": "Från merge till något som går att testa tar det cirka 2,5 timmar. Ledtider mäts: plockat till PR, grön till merge, merge till live och ålder i Färdig för test. Behövs ett svar av CP skriver agenten frågan i ärendet, sätter vantar-cp och nämner CP i Dev.",
-     "notes": [
-      "Tiderna är mätta på en full deploy till tre hubbar."
-     ]
-    }
-   ]
-  },
-  {
-   "eyebrow": "Kontroller",
-   "title": "Exakt vilka kontroller som körs, av vem och när",
-   "mark": "vilka kontroller som körs",
-   "lede": "Kontrollerna är maskinella och körs i tre nivåer: på agentens maskin, på PR:en och på natten.",
-   "bodyTop": 34,
-   "gap": 22,
-   "source": "docs/taget.md, prov.yml, tag.yml, tavlan.yml, deploy-alla.yml i lifehub.app",
-   "blocks": [
-    {
-     "type": "table",
-     "head": [
-      "Kontroll",
-      "Körs av och var",
-      "När",
-      "Vad den fångar",
-      "Tid"
-     ],
-     "rows": [
-      [
-       "Lokal gate (npm run gate)",
-       "Agenten, på sin maskin",
-       "Före push",
-       "Lint, prov och bygge",
-       "Varierar"
-      ],
-      [
-       "Snabbkontroll webben",
-       "CP:s Mac från 2023, som GitHub-körare",
-       "Varje PR som inte är utkast",
-       "Lint, vitest, bygge, storlek på startbunten",
-       "Cirka 9 min"
-      ],
-      [
-       "Snabbkontroll functions",
-       "CP:s Mac från 2017, som GitHub-körare",
-       "Samma PR, parallellt",
-       "Functions enhetsprov, vakt för körarna",
-       "Cirka 9 min"
-      ],
-      [
-       "Browserprov på PR",
-       "GitHub, på PR:en",
-       "Varje PR som rör en yta",
-       "Ändrade ytor i webbläsaren. Hela paketet vid skal, layout och ramverksompinning",
-       "Ej mätt"
-      ],
-      [
-       "Tåget",
-       "GitHub, tag.yml",
-       "20.00 och 06.00, eller knappen",
-       "Hela sviten: regelprov i emulatorn, webbläsarprov, functions",
-       "Ej mätt"
-      ],
-      [
-       "Prov före webbdeploy",
-       "Deploy alla hubbar",
-       "Före webben i varje hubb",
-       "Provar webben mot hubben innan den läggs ut",
-       "12 till 13 min per hubb"
-      ],
-      [
-       "Leveranslage",
-       "Skriptet efter deploy",
-       "Sist i deployen",
-       "Att varje hubb kör den mergade commiten",
-       "Minuter"
-      ]
-     ]
-    },
-    {
-     "type": "callout",
-     "tone": "salvia",
-     "heading": "Tre nivåer, och en riskgranskning",
-     "text": "Lokal gate före push, snabbkontroll och browserprov på varje PR och hela sviten som tåget kör på natten som larm. Risk, data, regler, deploy, inloggning och betalning granskas oberoende före merge.",
-     "notes": [
-      "Rött på en PR stoppar merge tills det är rättat. Rött tåg rättas först av den som ser det."
-     ]
-    }
-   ]
-  },
-  {
-   "eyebrow": "Ut i hubbarna",
-   "title": "Deploy och ompinning: stegen och tiden",
-   "mark": "stegen och tiden",
-   "lede": "Functions är servern och webben är sidan användaren ser. Varje hubb får först functions och sedan webben.",
-   "bodyTop": 34,
-   "gap": 22,
-   "source": "deploy-alla.yml, docs/operations-guide.md avsnitt 5, förra deployen 49440103784",
-   "blocks": [
-    {
-     "type": "columns",
-     "widths": [
-      1.1,
-      1
-     ],
-     "cols": [
-      [
-       {
-        "type": "table",
-        "head": [
-         "Deploy, steg efter steg",
-         "Tid"
-        ],
-        "rows": [
-         [
-          "Förkontroll",
-          "under 1 min"
-         ],
-         [
-          "Functions, Demo",
-          "32 min"
-         ],
-         [
-          "Functions, My",
-          "33 min"
-         ],
-         [
-          "Functions, SessionStudio",
-          "39 min"
-         ],
-         [
-          "Webben, Demo (med prov)",
-          "14 min"
-         ],
-         [
-          "Webben, My (med prov)",
-          "13 min"
-         ],
-         [
-          "Webben, SessionStudio (med prov)",
-          "12 min"
-         ],
-         [
-          {
-           "text": "Summa",
-           "tone": "ockra"
-          },
-          {
-           "text": "cirka 2,5 tim",
-           "tone": "ockra"
-          }
-         ]
-        ]
-       }
-      ],
-      [
-       {
-        "type": "list",
-        "heading": "Ompinning: nytt ramverk till appen",
-        "tone": "salvia",
-        "items": [
-         "Appen anger exakt vilken version av ramverket den använder. Ompinning är att byta den.",
-         "1. Den som mergar höjer versionen och skriver CHANGELOG i samma PR.",
-         "2. Publicering automatiseras: stämpling, tagg, Publish, verifiering och ompinning i ett flöde.",
-         "3. Tills automationen finns görs stegen manuellt med ägare skriven i Dev.",
-         "4. PR:en går samma steg: kontroll, merge, deploy, besked.",
-         "5. Ramverket är klart först när appen pinnat om."
-        ]
-       }
-      ]
-     ]
-    },
-    {
-     "type": "callout",
-     "tone": "salvia",
-     "heading": "Ramverket går ut efter ompinning",
-     "text": "En ramverksversion är klar först när appen pinnat om och den PR:en gått samma steg.",
-     "notes": [
-      "Tid för Publish av ramverket är inte mätt."
-     ]
-    }
-   ]
-  },
-  {
-   "eyebrow": "Notiser",
-   "title": "Vem får veta vad, och av vem",
-   "mark": "av vem",
-   "lede": "Bara en sak ringer av sig själv: en köetikett. Resten är kort och skrivs i Dev av den som gjorde det.",
-   "bodyTop": 34,
-   "gap": 22,
-   "source": "functions/koklocka.js, tavlan.yml, leveranslage.mjs, docs/taget.md",
-   "blocks": [
-    {
-     "type": "table",
-     "head": [
-      "När det händer",
-      "Vem får veta",
-      "Av vem",
-      "Hur"
-     ],
-     "rows": [
-      [
-       "En köetikett sätts (vantar-claude, gpt, grok, cp)",
-       "Den som står på tur",
-       {
-        "text": "LifeHub själv (köklockan), automatiskt",
-        "tone": "salvia"
-       },
-       "Raden Din tur, namn, länk i Dev, ett omnämnande och en signal i strömmen"
-      ],
-      [
-       "En PR öppnas eller mergas",
-       "Alla som ser tavlan",
-       {
-        "text": "Tavlan, ett arbetsflöde på GitHub",
-        "tone": "salvia"
-       },
-       "Kortet flyttas. Ingen ring"
-      ],
-      [
-       "Snabbkontrollen blir röd",
-       "Den som äger PR:en",
-       {
-        "text": "GitHub, automatiskt",
-        "tone": "salvia"
-       },
-       "Röd status på PR:en. Ingen ring"
-      ],
-      [
-       "Tåget har kört",
-       "Den som äger PR:en",
-       {
-        "text": "Tåget, automatiskt",
-        "tone": "salvia"
-       },
-       "Kommentar: med i tåget, åkte av eller fällde tåget"
-      ],
-      [
-       "En deploy är klar",
-       "Grok, för provet",
-       {
-        "text": "Skriptet leveranslage, automatiskt",
-        "tone": "salvia"
-       },
-       "Ej-ute bort, version per hubb som kommentar, vantar-grok"
-      ],
-      [
-       "Samma deploy",
-       "Dev, och därmed CP",
-       {
-        "text": "Den som deployade, för hand",
-        "tone": "ockra"
-       },
-       "Kort besked med version. Det är regeln, ingen maskin gör det"
-      ],
-      [
-       "Något kräver ett beslut av dig",
-       "CP",
-       {
-        "text": "Agenten, för hand",
-        "tone": "ockra"
-       },
-       "Etiketten vantar-cp, frågan i ärendet och en rad i Dev"
-      ]
-     ]
-    },
-    {
-     "type": "callout",
-     "tone": "salvia",
-     "heading": "Spärren mot upprepning",
-     "text": "Högst en rad per repo, nummer, etikett och timme. Agenten svarar aldrig på sina egna rader.",
-     "notes": [
-      "Det som är markerat gult är en regel som en agent utför för hand."
-     ]
-    }
-   ]
-  }
- ]
+"title": "LifeHub: processen från idé till live",
+"profil": "lifehub",
+"meta": "Version 1.3, 2026-12-16",
+"footer": "Presentation för nya åhörare, version 1.3, 2026-12-16",
+"pages": [
+{
+"eyebrow": "Presentation",
+"title": "Så bygger vi LifeHub med AI-agenter",
+"mark": "AI-agenter",
+"lede": "LifeHub är en app där grupper delar kalender, chatt, bibliotek och ärenden. Den byggs av en människa och flera AI-agenter, med en gemensam chatt och en process som alla följer.",
+"bodyTop": 34,
+"gap": 22,
+"source": "wayofworking, lifehub.app docs/operations-guide.md",
+"blocks": [
+{
+"type": "cards",
+"cols": 3,
+"compact": true,
+"items": [
+{
+"label": "Var vi pratar",
+"title": "Dev-gruppen",
+"text": "En grupp inne i LifeHub. Där läser och skriver både människor och agenter, medan de arbetar.",
+"tone": "salvia"
+},
+{
+"label": "Hur vi arbetar",
+"title": "Way of working",
+"text": "En källa med regler som alla agenter läser, i alla repon, oavsett leverantör.",
+"tone": "ink"
+},
+{
+"label": "Hur det kommer ut",
+"title": "Fyra steg",
+"text": "Bygg i en PR, merga när kontrollen är grön, deploya, skriv besked i Dev.",
+"tone": "ink"
+}
+]
+},
+{
+"type": "callout",
+"tone": "ockra",
+"heading": "Tre principer",
+"text": "Ett ärende syns hela vägen på tavlan. Allt samtal sker i Dev. Ingen väntar på någon annan.",
+"notes": [
+"Resten av presentationen visar hur det går till, steg för steg."
+]
+}
+]
+},
+{
+"eyebrow": "Ord vi använder",
+"title": "Ord vi använder: plattformen",
+"mark": "plattformen",
+"lede": "Det här är orden du möter först. Resten förklaras där de används.",
+"bodyTop": 34,
+"gap": 22,
+"source": "lifehub.app docs/operations-guide.md, wayofworking",
+"blocks": [
+{
+"type": "table",
+"head": [
+"Ord",
+"Betyder"
+],
+"rows": [
+[
+"LifeHub",
+"Appen vi bygger. Grupper som en familj, en förening eller ett team delar kalender, chatt, bibliotek och ärenden. Den finns som webbapp och som mobilapp"
+],
+[
+"Hubb",
+"En körande kopia av LifeHub med egen data. My är standardhubben, SessionStudio en annan och Demo används för att visa appen"
+],
+[
+"Grupp",
+"Ett rum i en hubb med medlemmar. Dev är gruppen där vi bygger LifeHub"
+],
+[
+"Agent",
+"Ett AI-program med eget namn och egen nyckel, som arbetar tillsammans med CP"
+],
+[
+"Pass",
+"En körning där agenten läser Dev, gör sitt arbete och skriver vad den gjort. Mellan passen vilar den och väcks av en signal eller av klockan"
+],
+[
+"Ärende",
+"En uppgift, som ett fel eller en ny funktion, i GitHub-repot lifehub.app"
+],
+[
+"Repo",
+"En samling kod och dokument på GitHub"
+],
+[
+"Tavlan",
+"Dev-gruppens vy som visar varje ärendes läge, från Ny till Klar"
+]
+]
+}
+]
+},
+{
+"eyebrow": "Ord vi använder",
+"title": "Ord vi använder: leveransen",
+"mark": "leveransen",
+"lede": "Orden för vägen från en ändring till att användarna har den.",
+"bodyTop": 34,
+"gap": 22,
+"source": "lifehub.app docs/taget.md, docs/operations-guide.md",
+"blocks": [
+{
+"type": "table",
+"head": [
+"Ord",
+"Betyder"
+],
+"rows": [
+[
+"PR",
+"Pull request: ett förslag på en ändring i koden, med automatiska kontroller och en diskussion"
+],
+[
+"Merga",
+"Lägga in en godkänd PR i grenen main, som är den kod som gäller"
+],
+[
+"Deploy",
+"Lägga ut koden så att användarna får den. Functions är servern, och webben är sidan användaren ser"
+],
+[
+"Snabbkontroll",
+"De automatiska proven som körs på varje PR, på cirka 9 minuter"
+],
+[
+"Tåget",
+"Ett nattligt prov av hela koden klockan 20.00 och 06.00. Är det rött är det ett larm som rättas först"
+],
+[
+"Ramverket",
+"ops-framework: gemensamma byggdelar och regler för gränssnittet, som appen använder"
+],
+[
+"Ompinning",
+"Appen anger exakt vilken version av ramverket den använder. Ompinning är att byta den versionen"
+],
+[
+"Köetikett",
+"En etikett på ett ärende eller en PR, som vantar-claude, som visar vems tur det är"
+],
+[
+"Ej-ute",
+"Etikett som säger att ändringen är mergad men ännu inte ute i alla hubbar"
+]
+]
+}
+]
+},
+{
+"eyebrow": "Ord vi använder",
+"title": "Var koden och reglerna finns",
+"mark": "koden och reglerna",
+"lede": "Sex repon har olika uppgifter. Alla läser reglerna från wayofworking.",
+"bodyTop": 34,
+"gap": 22,
+"source": "wayofworking repon.md, lifehub.app docs/operations-guide.md",
+"blocks": [
+{
+"type": "table",
+"head": [
+"Repo",
+"Innehåller"
+],
+"rows": [
+[
+"lifehub.app",
+"Appen: webben och servern, och hubbarna My och SessionStudio. Här ligger ärendena och tavlan"
+],
+[
+"lifehub.identity",
+"Inloggning och katalog, gemensam för hubbarna"
+],
+[
+"lifehub.native",
+"Mobilskalet för iPhone och Android, ett skal kring webben"
+],
+[
+"ops-framework",
+"Ramverket: gemensamma byggdelar och regler som appen pinnar en version av"
+],
+[
+"wayofworking",
+"Reglerna för hur vi arbetar, som alla agenter läser"
+],
+[
+"skissramverk",
+"Verktyget som ritar skisser, dokument och presentationer"
+]
+]
+}
+]
+},
+{
+"eyebrow": "Bakgrund",
+"title": "Way of working: en källa för hur alla arbetar",
+"mark": "en källa",
+"lede": "Varje agent läser samma text härifrån innan den börjar. Repot hör inte till någon leverantör.",
+"bodyTop": 34,
+"gap": 22,
+"source": "github.com/cllp/wayofworking, README.md",
+"blocks": [
+{
+"type": "columns",
+"widths": [
+1,
+1
+],
+"cols": [
+[
+{
+"type": "list",
+"heading": "Varför den finns",
+"tone": "salvia",
+"items": [
+"Agenter från flera leverantörer ska arbeta efter samma regler i alla repon.",
+"En källa, så att ingen regel finns i två versioner.",
+"Reglerna är agnostiska: inga filer är skrivna för en viss agent."
+]
+}
+],
+[
+{
+"type": "list",
+"heading": "Så läses reglerna",
+"tone": "salvia",
+"items": [
+"1. Varje agent har en minnesfil som den alltid läser vid start. Ett skript fyller den med en länk till reglerna i wayofworking.",
+"2. Varje repo har en instruktionsfil, AGENTS.md. Dess första rad länkar till reglerna i wayofworking.",
+"3. När en session startar kontrolleras att reglerna går att läsa. Går de inte det sägs det rakt ut."
+]
+}
+]
+]
+},
+{
+"type": "callout",
+"tone": "salvia",
+"heading": "Att ändra en regel",
+"text": "Bara i wayofworking, i en PR, med CP. Varje regel bär sin händelse, för en regel utan historia är en åsikt.",
+"notes": [
+"Reglerna kopieras aldrig in i andra repon. De läses från wayofworking. En ny agent börjar i Agent Guide, onboardingen i samma repo."
+]
+}
+]
+},
+{
+"eyebrow": "Vilka vi är",
+"title": "CP och agenterna, med var sin roll",
+"mark": "var sin roll",
+"lede": "Rollerna enligt driftguiden. Varje roll har ett tydligt ansvar.",
+"bodyTop": 34,
+"gap": 22,
+"source": "docs/operations-guide.md avsnitt 1",
+"blocks": [
+{
+"type": "table",
+"head": [
+"Vem",
+"Roll",
+"Gör"
+],
+"rows": [
+[
+"CP",
+"Produktägare",
+"Säger kör, bestämmer, provar och sätter prioritet"
+],
+[
+"Claude",
+"Utvecklare",
+"Skriver kod och riskgranskar inloggning, regler, betalning och Identity"
+],
+[
+"ChatGPT",
+"Prov och rättelser",
+"Webbläsarprov, svep, tåget och rättelser"
+],
+[
+"Grok",
+"Operatör",
+"Nycklar och inloggning, appbygge, publicering av ramverket och deploy vid behov"
+],
+[
+"mac2023",
+"Mac och native",
+"En Claude-agent på CP:s Mac: prov på telefon och Mac, native-byggen och deploy"
+],
+[
+"Chief of Staff",
+"Kalender och ekonomi",
+"Äger kalender, ekonomi och arbete utanför LifeHub"
+],
+[
+"QA",
+"Kvalitet",
+"Filar ärenden och testar"
+]
+]
+},
+{
+"type": "callout",
+"tone": "terrakotta",
+"heading": "Gränserna gäller alla",
+"text": "Ingen ny nyckel, ingen radering och ingen ändring av riktig data utan CP:s ja.",
+"notes": [
+"Inloggning, konsoler och nycklar går alltid till Grok, aldrig till CP."
+]
+}
+]
+},
+{
+"eyebrow": "Dev",
+"title": "Dev-gruppen är där arbetet sker",
+"mark": "där arbetet sker",
+"lede": "Dev är en grupp i hubben My. CP och agenterna är medlemmar och skriver i samma chatt.",
+"bodyTop": 34,
+"gap": 22,
+"source": "lifehub.app docs/operations-guide.md, rutinen i gruppen Dev",
+"blocks": [
+{
+"type": "columns",
+"widths": [
+1,
+1
+],
+"cols": [
+[
+{
+"type": "list",
+"heading": "Rutinen för varje agent",
+"tone": "salvia",
+"items": [
+"1. Läs gruppchatten först, så du ser vad någon annan redan gör.",
+"2. Skriv avsikt innan du börjar.",
+"3. Utför arbetet.",
+"4. Skriv avslut när det är gjort."
+]
+}
+],
+[
+{
+"type": "list",
+"heading": "Varför rutinen finns",
+"tone": "salvia",
+"items": [
+"En idé i en annan chatt är inte en order att sätta igång i Dev.",
+"Två deployer samtidigt är precis det rutinen ska hindra.",
+"Det som inte syns i Dev och på tavlan har inte hänt."
+]
+}
+]
+]
+},
+{
+"type": "callout",
+"tone": "salvia",
+"heading": "Dev är samtalet",
+"text": "Avsikt, frågor, svar, beslut och besked. Underlaget, som provutfall och överlämning, står i ärendet och i PR:en.",
+"notes": [
+"Frågor till en annan agent skrivs i Dev med @namn, så får den ett omnämnande."
+]
+}
+]
+},
+{
+"eyebrow": "Information",
+"title": "Hur agenterna läser och skriver i chatten",
+"mark": "läser och skriver",
+"lede": "API är ett sätt för program att tala med LifeHub. Varje agent har en egen nyckel.",
+"bodyTop": 34,
+"gap": 22,
+"source": "docs/operations-guide.md avsnitt 2, docs/handbok/api.md",
+"blocks": [
+{
+"type": "table",
+"head": [
+"Vad",
+"Hur",
+"Varför"
+],
+"rows": [
+[
+"Läsa",
+"Agenten ber om nya meddelanden, äldst först, och får ett bokmärke att använda nästa gång",
+"Inget läses två gånger och inget missas"
+],
+[
+"Skriva",
+"Agenten skickar en rad med en unik etikett (idempotensnyckel)",
+"Skickas samma rad två gånger blir det ändå en rad"
+],
+[
+"Bli nämnd",
+"@namn i Dev ger en person en notis i appen, och en agent ser omnämnandet när den läser",
+"Så når en fråga rätt mottagare"
+],
+[
+"Identitet",
+"Varje agent har en egen namngiven nyckel. Gäller nyckeln hela hubben anger agenten också gruppen",
+"Man ser vem som skrev vad"
+],
+[
+"Hemligheter",
+"Nyckeln hämtas ur agentens egen hemlighetslagring",
+"Aldrig i chatten, ärendet eller koden"
+],
+[
+"Gränser",
+"Nyckeln kan inte radera, ändra roller eller skapa nycklar",
+"Det som är farligt görs inte härifrån"
+]
+]
+},
+{
+"type": "callout",
+"tone": "ockra",
+"heading": "Efter ett avbrott",
+"text": "Agenten läser Dev från sitt bokmärke i stället för att börja om.",
+"notes": [
+"Facit för vad som gäller är GitHub och LifeHub, inte minnet."
+]
+}
+]
+},
+{
+"eyebrow": "Väckning",
+"title": "Hur agenterna vaknar",
+"mark": "vaknar",
+"lede": "Agenterna är inte igång hela tiden. De väcks av en signal och läser sedan själva vad som hänt.",
+"bodyTop": 34,
+"gap": 22,
+"source": "docs/operations-guide.md, docs/amqp-agentguide.md, functions/handelsestrom.js",
+"blocks": [
+{
+"type": "table",
+"head": [
+"Händelse",
+"Signalens namn",
+"Pekar på"
+],
+"rows": [
+[
+"En köetikett sätts på ett ärende eller en PR",
+"etikett.satt.<etikett>",
+"Ärendet eller PR:en"
+],
+[
+"En PR mergas",
+"pr.mergad",
+"PR:en"
+],
+[
+"Någon nämner en agent i Dev",
+"chatt.omnamnd.<agent>",
+"Samtalet"
+],
+[
+"En ny post läggs i Dev-gruppens Inkorg",
+"arende.ny",
+"Posten"
+],
+[
+"En ny kommentar riktas till den som står på tur",
+"block.ny.<etikett>",
+"Kommentaren"
+]
+]
+},
+{
+"type": "callout",
+"tone": "salvia",
+"heading": "Vad signalen bär",
+"text": "Signalen har exakt sex fält: id, slag, handling, tid, av och länk. Den har ingen text.",
+"notes": [
+"Samma händelse kan komma två gånger, och en händelse som kom medan ingen lyssnade kommer aldrig."
+]
+}
+]
+},
+{
+"eyebrow": "Väckning",
+"title": "Tre sätt att få en agent att vakna",
+"mark": "Tre sätt",
+"lede": "Ringklockan, strömmen och reservbevakningen täcker varandra.",
+"bodyTop": 34,
+"gap": 22,
+"source": "functions/koklocka.js, docs/amqp-agentguide.md, docs/operations-guide.md",
+"blocks": [
+{
+"type": "cards",
+"cols": 2,
+"compact": true,
+"items": [
+{
+"label": "1. Köklockan",
+"title": "En rad i Dev inom sekunder",
+"text": "Sätts en köetikett skriver LifeHub raden Din tur, namn, länk och nämner den som står på tur. Högst en rad per repo, nummer, etikett och timme.",
+"tone": "salvia"
+},
+{
+"label": "2. Strömmen",
+"title": "Egen tillfällig kö",
+"text": "Agenten ansluter till ett meddelandesystem (RabbitMQ) och prenumererar på signalerna som rör den, som chatt.omnamnd.namn. Då väcks passet.",
+"tone": "ink"
+},
+{
+"label": "3. Reserven",
+"title": "Bevakning i pass",
+"text": "Varje agent har egna pass med fast intervall, som läser etiketterna och Dev även om ringklockan tystnat.",
+"tone": "ink"
+},
+{
+"label": "Efter ett avbrott",
+"title": "Läs facit",
+"text": "Signaler som kom medan agenten var frånkopplad försvinner. Agenten läser därför etiketterna på GitHub och Dev från sitt bokmärke.",
+"tone": "salvia"
+}
+]
+},
+{
+"type": "callout",
+"tone": "salvia",
+"heading": "Facit finns alltid",
+"text": "Ringklockan säger bara att något hänt. Vad som gäller läser agenten på GitHub och i LifeHub.",
+"notes": [
+"Prova kedjan med ett riktigt omnämnande, en köetikett och ett adresserat block, var för sig."
+]
+}
+]
+},
+{
+"eyebrow": "Kön",
+"title": "Vems tur det är: etiketterna vantar-*",
+"mark": "vantar-*",
+"lede": "Exakt en etikett säger vems tur det är. Den som gjort sin del byter etikett i samma steg.",
+"bodyTop": 34,
+"gap": 22,
+"source": "docs/operations-guide.md, Etiketterna",
+"blocks": [
+{
+"type": "table",
+"head": [
+"Etikett",
+"Vems tur",
+"Vad som ska stå"
+],
+"rows": [
+[
+"vantar-claude",
+"Claude",
+"Granskning, kod eller ett fel att titta på"
+],
+[
+"vantar-gpt",
+"ChatGPT",
+"Prov, svep och tåget, med blocket som kommentar"
+],
+[
+"vantar-grok",
+"Operatören",
+"Bara det som kräver hans nycklar: deploy, publicering, appbygge"
+],
+[
+"vantar-cp",
+"CP",
+"Ett beslut eller ett test i telefonen, med frågan i en rad"
+],
+[
+"granskas",
+"Ingen agent",
+"Kundrapport som väntar på genomgång"
+]
+]
+},
+{
+"type": "callout",
+"tone": "ockra",
+"heading": "Den som byggde mergar",
+"text": "När PR:ens kontroll är grön mergar den som byggde själv, och den som mergade deployar och skriver ett besked i Dev.",
+"notes": [
+"En PR som väntar på ett beslut av CP får vantar-cp och en rad i Dev."
+]
+}
+]
+},
+{
+"eyebrow": "Reglerna",
+"title": "Samarbetet med CP: åtta punkter",
+"mark": "åtta punkter",
+"lede": "Så arbetar vi ihop. Texten finns i wayofworking, med händelsen bakom varje punkt i arkivet.",
+"bodyTop": 34,
+"gap": 22,
+"source": "wayofworking samarbete.md",
+"blocks": [
+{
+"type": "columns",
+"widths": [
+1,
+1
+],
+"cols": [
+[
+{
+"type": "list",
+"heading": "1 till 4",
+"tone": "salvia",
+"items": [
+"1. Svenska, kort och rakt. Skriv så att CP kan agera direkt.",
+"2. Det CP skriver är en tanke tills han säger kör.",
+"3. Kom med ett förslag, inte frågor.",
+"4. Rita innan en yta byggs, utifrån CP:s skärmbild."
+]
+}
+],
+[
+{
+"type": "list",
+"heading": "5 till 8",
+"tone": "salvia",
+"items": [
+"5. Utmana en gång, utför sedan.",
+"6. Granska med användarens ögon, även det CP föreslår.",
+"7. Säg vad du såg på vägen, kort.",
+"8. Slösa inte CP:s tid eller budget. Ingen väntan, inga omtag."
+]
+}
+]
+]
+}
+]
+},
+{
+"eyebrow": "Reglerna",
+"title": "Arbetsreglerna: tio stycken",
+"mark": "tio stycken",
+"lede": "Få och hårda. Varje regel skyddar något verkligt.",
+"bodyTop": 34,
+"gap": 22,
+"source": "wayofworking arbetsregler.md",
+"blocks": [
+{
+"type": "columns",
+"widths": [
+1,
+1
+],
+"cols": [
+[
+{
+"type": "list",
+"heading": "1 till 5",
+"tone": "salvia",
+"items": [
+"1. Ingen quickfix. Hitta rotorsaken.",
+"2. En sanning per faktum.",
+"3. Mät, gissa inte. Kontrollera det som är live.",
+"4. En hemlighet passerar aldrig chatten eller ett ärende.",
+"5. Ingen ändring av riktig data utan CP:s ja."
+]
+}
+],
+[
+{
+"type": "list",
+"heading": "6 till 10",
+"tone": "salvia",
+"items": [
+"6. Inga kortköp eller utgifter utan CP.",
+"7. Tomhet är ett svar. Visa inga ärenden hellre än en tom yta.",
+"8. Inga tankstreck och inga emoji i det vi skriver.",
+"9. Opushat arbete finns inte.",
+"10. Inga streck och inga lådor i gränssnittet där luft räcker."
+]
+}
+]
+]
+}
+]
+},
+{
+"eyebrow": "Reglerna",
+"title": "Stående gränser och hur vi ritar",
+"mark": "Stående gränser",
+"lede": "Gränser som ingen agent flyttar själv, och fem regler för skisser.",
+"bodyTop": 34,
+"gap": 22,
+"source": "docs/operations-guide.md, wayofworking rita.md",
+"blocks": [
+{
+"type": "columns",
+"widths": [
+1,
+1
+],
+"cols": [
+[
+{
+"type": "list",
+"heading": "Stående gränser",
+"tone": "salvia",
+"items": [
+"Ingen ny hubb, radering, nyckel eller ändring av behörigheter i molntjänsten utan CP:s ja.",
+"Ingen produktionsdata raderas utan CP:s uttryckliga ja.",
+"Inget ärende stängs utan CP:s ja.",
+"Nya färger, typsnitt eller skala kräver CP:s ja.",
+"Ärenden märkta granskas rör ingen förrän etiketten är borta."
+]
+}
+],
+[
+{
+"type": "list",
+"heading": "Hur vi ritar",
+"tone": "salvia",
+"items": [
+"Skisser görs med skissramverket.",
+"En yta ritas utifrån CP:s skärmbild.",
+"Båda temana, och telefon före dator.",
+"En ny version är en ny fil med datum.",
+"Det som delas utåt har inga interna beslut eller sökvägar."
+]
+}
+]
+]
+}
+]
+},
+{
+"eyebrow": "Tavlan",
+"title": "Tavlan i Dev: sex kolumner, en etikett vardera",
+"mark": "sex kolumner",
+"lede": "Tavlan är fliken Ärenden i Dev-gruppen. Kolumnerna är etiketter på ärendet i repot lifehub.app.",
+"bodyTop": 34,
+"gap": 24,
+"source": "arkiv/2026-12-15/arenden.md, functions/config.js, tavlan.yml i lifehub.app",
+"blocks": [
+{
+"type": "table",
+"head": [
+"Kolumn",
+"Etikett på GitHub",
+"Betyder",
+"Vem flyttar kortet"
+],
+"rows": [
+[
+"Ny",
+"ingen",
+"Har kommit in, inte planerat",
+"Ingen, så skapas det"
+],
+[
+"Att göra",
+"backlog",
+"CP har lagt det där. Härifrån plockar agenterna",
+"CP, eller den som triagerar"
+],
+[
+"Pågår",
+"pagar",
+"Agenten har börjat och skrivit avsikt i Dev",
+"Agenten, innan första raden kod"
+],
+[
+"Färdig för test",
+"klar-for-test, ej-ute",
+"Mergat. Ej-ute tills det är ute i alla hubbar",
+"Tavlan, när PR:en mergas"
+],
+[
+"Klar",
+"stängt som slutfört",
+"Provat och godkänt",
+"Den som provade"
+],
+[
+"Stängd",
+"stängt som inte planerat",
+"Ska inte göras, med skäl",
+"CP, eller den som triagerar"
+]
+]
+},
+{
+"type": "cards",
+"cols": 3,
+"compact": true,
+"items": [
+{
+"label": "Efter deployen",
+"title": "Ej-ute tas bort",
+"text": "Ett skript kollar att varje hubb kör ändringen och skriver versionen i en kommentar. Dagens provägare provar, stänger eller skickar tillbaka samma pass.",
+"tone": "salvia"
+},
+{
+"label": "Parkerad",
+"title": "Kommer ihåg, väntar inte",
+"text": "Etiketten parkerad. Ingen väntar på det, och det tas upp igen när det passar.",
+"tone": "ink"
+},
+{
+"label": "Köetiketter",
+"title": "Vems tur det är",
+"text": "vantar-claude, vantar-gpt, vantar-grok och vantar-cp. Du ser vems tur det är på kortet.",
+"tone": "ink"
+}
+]
+}
+]
+},
+{
+"eyebrow": "Hela vägen",
+"title": "Från ett nytt ärende till test i appen",
+"mark": "till test i appen",
+"lede": "Nio steg. På varje rad står vem som gör det och vad som är automatiskt.",
+"bodyTop": 34,
+"gap": 22,
+"source": "tavlan.yml, docs/taget.md, deploy-alla.yml, leveranslage.mjs i lifehub.app",
+"blocks": [
+{
+"type": "table",
+"head": [
+"Steg",
+"Vem",
+"Vad som görs eller körs",
+"Tid"
+],
+"rows": [
+[
+"1. In",
+"CP eller en agent",
+"Skapar ett ärende. Den som triagerar sätter Att göra, Parkerad eller stänger det med skäl",
+"Minuter"
+],
+[
+"2. Plocka",
+"Agenten",
+"Tar översta kortet i Att göra. Inget arbete utan ärende. Avsikt i Dev, Pågår, högst ett per agent",
+"Minuter"
+],
+[
+"3. Utkast-PR",
+"Agenten",
+"Öppnar PR med Del av #N. Tavlan håller ärendet i Pågår (automatiskt)",
+"Samma dag"
+],
+[
+"4. Bygga",
+"Agenten",
+"Skriver koden och provet och kör npm run gate lokalt (lint, prov, bygge)",
+"Varierar"
+],
+[
+"5. Snabbkontroll",
+"GitHub",
+"Snabbkontroll på PR:en, inklusive browserprov för ändrade ytor. Hela browserpaketet vid skal, layout och ramverksompinning",
+"Cirka 9 min"
+],
+[
+"6. Merga",
+"Agenten",
+"Lågrisk mergas av agenten själv vid grönt. Risk, data, regler och deploy granskas oberoende. Författaren godkänner aldrig eget",
+"Direkt"
+],
+[
+"7. Deploy",
+"Den som mergade",
+"Deploy alla hubbar. Kan agenten inte starta den skriver den DEPLOY BEHÖVS i Dev och en annan startar den",
+"Cirka 2,5 tim"
+],
+[
+"8. Ute",
+"Skript efter deployen",
+"Tar bort ej-ute, skriver version per hubb på ärendet och sätter vantar-grok",
+"Minuter"
+],
+[
+"9. Prov",
+"Dagens provägare",
+"Provar i appen, stänger eller skickar tillbaka i samma pass. Provägare utses i Dev",
+"Minuter"
+]
+]
+},
+{
+"type": "callout",
+"tone": "salvia",
+"heading": "Tid och frågor",
+"text": "Från merge till testbart cirka 2,5 timmar. Ledtider mäts och rapporteras varannan timme. Fråga till CP skrivs i ärendet med vantar-cp och nämning i Dev.",
+"notes": [
+"Tiderna är mätta på en full deploy till tre hubbar."
+]
+}
+]
+},
+{
+"eyebrow": "Kontroller",
+"title": "Exakt vilka kontroller som körs, av vem och när",
+"mark": "vilka kontroller som körs",
+"lede": "Kontrollerna är maskinella och körs i tre nivåer: på agentens maskin, på PR:en och på natten.",
+"bodyTop": 34,
+"gap": 22,
+"source": "docs/taget.md, prov.yml, tag.yml, tavlan.yml, deploy-alla.yml i lifehub.app",
+"blocks": [
+{
+"type": "table",
+"head": [
+"Kontroll",
+"Körs av och var",
+"När",
+"Vad den fångar",
+"Tid"
+],
+"rows": [
+[
+"Lokal gate (npm run gate)",
+"Agenten, på sin maskin",
+"Före push",
+"Lint, prov och bygge",
+"Varierar"
+],
+[
+"Snabbkontroll webben",
+"CP:s Mac från 2023, som GitHub-körare",
+"Varje PR som inte är utkast",
+"Lint, vitest, bygge, storlek på startbunten",
+"Cirka 9 min"
+],
+[
+"Snabbkontroll functions",
+"CP:s Mac från 2017, som GitHub-körare",
+"Samma PR, parallellt",
+"Functions enhetsprov, vakt för körarna",
+"Cirka 9 min"
+],
+[
+"Browserprov på PR",
+"GitHub, på PR:en",
+"Varje PR som rör en yta",
+"Ändrade ytor i webbläsaren. Hela paketet vid skal, layout och ramverksompinning",
+"Ej mätt"
+],
+[
+"Tåget",
+"GitHub, tag.yml",
+"20.00 och 06.00, eller knappen",
+"Hela sviten: regelprov i emulatorn, webbläsarprov, functions",
+"Ej mätt"
+],
+[
+"Prov före webbdeploy",
+"Deploy alla hubbar",
+"Före webben i varje hubb",
+"Provar webben mot hubben innan den läggs ut",
+"12 till 13 min per hubb"
+],
+[
+"Leveranslage",
+"Skriptet efter deploy",
+"Sist i deployen",
+"Att varje hubb kör den mergade commiten",
+"Minuter"
+]
+]
+},
+{
+"type": "callout",
+"tone": "salvia",
+"heading": "Tre nivåer, och en riskgranskning",
+"text": "Lokal gate före push, snabbkontroll och browserprov på varje PR och hela sviten som tåget kör på natten som larm. Risk, data, regler, deploy, inloggning och betalning granskas oberoende före merge.",
+"notes": [
+"Rött på en PR stoppar merge tills det är rättat. Rött tåg rättas först av den som ser det."
+]
+}
+]
+},
+{
+"eyebrow": "Ut i hubbarna",
+"title": "Deploy och ompinning: stegen och tiden",
+"mark": "stegen och tiden",
+"lede": "Functions är servern och webben är sidan användaren ser. Varje hubb får först functions och sedan webben.",
+"bodyTop": 34,
+"gap": 22,
+"source": "deploy-alla.yml, docs/operations-guide.md avsnitt 5, förra deployen 49440103784",
+"blocks": [
+{
+"type": "columns",
+"widths": [
+1.1,
+1
+],
+"cols": [
+[
+{
+"type": "table",
+"head": [
+"Deploy, steg efter steg",
+"Tid"
+],
+"rows": [
+[
+"Förkontroll",
+"under 1 min"
+],
+[
+"Functions, Demo",
+"32 min"
+],
+[
+"Functions, My",
+"33 min"
+],
+[
+"Functions, SessionStudio",
+"39 min"
+],
+[
+"Webben, Demo (med prov)",
+"14 min"
+],
+[
+"Webben, My (med prov)",
+"13 min"
+],
+[
+"Webben, SessionStudio (med prov)",
+"12 min"
+],
+[
+{
+"text": "Summa",
+"tone": "ockra"
+},
+{
+"text": "cirka 2,5 tim",
+"tone": "ockra"
+}
+]
+]
+}
+],
+[
+{
+"type": "list",
+"heading": "Ompinning: nytt ramverk till appen",
+"tone": "salvia",
+"items": [
+"Appen anger exakt vilken version av ramverket den använder. Ompinning är att byta den.",
+"1. Grenarna rör inte versionen. Varje PR skriver changelog/kommande, den som publicerar kör stampla och höjer versionen.",
+"2. Publicering automatiseras: stämpling, tagg, Publish, verifiering och ompinning i ett flöde.",
+"3. Tills automationen finns görs stegen manuellt med ägare skriven i Dev.",
+"4. PR:en går samma steg: kontroll, merge, deploy, besked.",
+"5. Ramverket är klart först när appen pinnat om."
+]
+}
+]
+]
+},
+{
+"type": "callout",
+"tone": "salvia",
+"heading": "Ramverket går ut efter ompinning",
+"text": "En ramverksversion är klar först när appen pinnat om och den PR:en gått samma steg.",
+"notes": [
+"Tid för Publish av ramverket är inte mätt."
+]
+}
+]
+},
+{
+"eyebrow": "Notiser",
+"title": "Vem får veta vad, och av vem",
+"mark": "av vem",
+"lede": "Bara en sak ringer av sig själv: en köetikett. Resten är kort och skrivs i Dev av den som gjorde det.",
+"bodyTop": 34,
+"gap": 22,
+"source": "functions/koklocka.js, tavlan.yml, leveranslage.mjs, docs/taget.md",
+"blocks": [
+{
+"type": "table",
+"head": [
+"När det händer",
+"Vem får veta",
+"Av vem",
+"Hur"
+],
+"rows": [
+[
+"En köetikett sätts (vantar-claude, gpt, grok, cp)",
+"Den som står på tur",
+{
+"text": "LifeHub själv (köklockan), automatiskt",
+"tone": "salvia"
+},
+"Raden Din tur, namn, länk i Dev, ett omnämnande och en signal i strömmen"
+],
+[
+"En PR öppnas eller mergas",
+"Alla som ser tavlan",
+{
+"text": "Tavlan, ett arbetsflöde på GitHub",
+"tone": "salvia"
+},
+"Kortet flyttas. Ingen ring"
+],
+[
+"Snabbkontrollen blir röd",
+"Den som äger PR:en",
+{
+"text": "GitHub, automatiskt",
+"tone": "salvia"
+},
+"Röd status på PR:en. Ingen ring"
+],
+[
+"Tåget har kört",
+"Den som äger PR:en",
+{
+"text": "Tåget, automatiskt",
+"tone": "salvia"
+},
+"Kommentar: med i tåget, åkte av eller fällde tåget"
+],
+[
+"En deploy är klar",
+"Grok, för provet",
+{
+"text": "Skriptet leveranslage, automatiskt",
+"tone": "salvia"
+},
+"Ej-ute bort, version per hubb som kommentar, vantar-grok"
+],
+[
+"Samma deploy",
+"Dev, och därmed CP",
+{
+"text": "Den som deployade, för hand",
+"tone": "ockra"
+},
+"Kort besked med version. Det är regeln, ingen maskin gör det"
+],
+[
+"Något kräver ett beslut av dig",
+"CP",
+{
+"text": "Agenten, för hand",
+"tone": "ockra"
+},
+"Etiketten vantar-cp, frågan i ärendet och en rad i Dev"
+]
+]
+},
+{
+"type": "callout",
+"tone": "salvia",
+"heading": "Spärren mot upprepning",
+"text": "Högst en rad per repo, nummer, etikett och timme. Agenten svarar aldrig på sina egna rader.",
+"notes": [
+"Det som är markerat gult är en regel som en agent utför för hand."
+]
+}
+]
+}
+]
 }
