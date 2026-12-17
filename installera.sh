@@ -10,7 +10,8 @@ set -euo pipefail
 
 REPO="https://github.com/cllp/wayofworking"
 FILER=(samarbete.md arbetsregler.md rita.md utveckling.md)
-GOLV_BYTE=1000
+# 300 och inte 1000: rita.md är 654 byte sedan reglerna kortades 2026-12-15, och golvet larmade då på en hel fil. Golvet fångar en tom eller avhuggen fil, inte en kort.
+GOLV_BYTE=300
 BORJAN="<!-- wayofworking:borjan, genererad av installera.sh, ändra aldrig här utan i $REPO -->"
 SLUT="<!-- wayofworking:slut -->"
 
