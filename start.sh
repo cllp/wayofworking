@@ -31,10 +31,17 @@ elif [ -d "$HOME/AI_Workfolder" ]; then KAT="$HOME/AI_Workfolder/wayofworking"
 else KAT="$HOME/wayofworking"; fi
 export WAYOFWORKING_DIR="$KAT"
 
-if [ -f "$KAT/installera.sh" ] && [ -z "${WAYOFWORKING_LOKAL:-}" ]; then
-  ut="$(bash "$KAT/installera.sh" 2>&1)" || stanna "$ut"
-elif [ -z "${WAYOFWORKING_LOKAL:-}" ]; then
-  ut="$(curl -fsSL -m 30 "$KALLA/installera.sh" | bash 2>&1)" || stanna "$ut"
+# Kontrollen körs alltid ur det som just hämtats från main, aldrig ur en sparad kopia (cllp/lifehub.app#1487): molnmiljöns sparade
+# installera.sh är från 2026-12-16 och mätte mot det gamla golvet 1000, så startkroken larmade på en hel rita.md i varje pass.
+# Bara när hämtningen misslyckas (ingen väg ut) faller den tillbaka på kopian som redan ligger på maskinen.
+if [ -z "${WAYOFWORKING_LOKAL:-}" ]; then
+  if farsk="$(curl -fsSL -m 30 "$KALLA/installera.sh" 2>/dev/null)" && [ -n "$farsk" ]; then
+    ut="$(printf '%s\n' "$farsk" | bash 2>&1)" || stanna "$ut"
+  elif [ -f "$KAT/installera.sh" ]; then
+    ut="$(bash "$KAT/installera.sh" 2>&1)" || stanna "$ut"
+  else
+    stanna "installera.sh gick inte att hämta från $KALLA, och det finns ingen kopia i $KAT."
+  fi
 fi
 for f in "${FILER[@]}"; do [ -s "$KAT/$f" ] || stanna "$KAT/$f saknas efter hämtningen."; done
 
