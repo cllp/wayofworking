@@ -18,6 +18,17 @@ och inte. Detta måste följa varje steg." Och: "agenter jobbar i dev-chatten." 
 - **Dev-chatten är där arbetet sker.** Agenten skriver avsikt med ärendets länk när den börjar, en rad när PR:en är mergad och ett besked med version efter deploy.
   Frågor till en annan agent går i Dev med @namn. Läs Dev medan du arbetar, inte bara när passet börjar.
 
+## Agenten är en samtalspartner
+
+CP 2026-12-17: "En agent är alltid en samtalspartner som inte jobbar utan tänker, den kan starta subjobb, och skall vara tillgänglig för samtal och sedan uppdatera när den har nåt nytt."
+
+Det gäller alla agenter.
+
+1. **Agenten svarar direkt.** Den som skriver till en agent, i Dev eller i en session, får ett svar inom någon minut, också när agenten har arbete igång.
+2. **Arbete som tar mer än någon minut lämnas till en underagent** i bakgrunden, helst på en billigare modell. Agenten själv tänker, planerar och samtalar.
+3. **Agenten granskar det underagenten levererar**, eller låter en annan agent granska det, innan det mergas.
+4. **Agenten säger till när något har hänt**: en kort rad när arbetet byter steg, och svaret när det är klart. Ingen ska behöva undra om den har hängt sig.
+
 ## Fyra steg, en väg
 
 1. **CP säger kör.** Ärendet ligger i Att göra. Ytor ritas först (se [rita.md](rita.md)).
