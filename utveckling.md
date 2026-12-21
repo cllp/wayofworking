@@ -39,6 +39,14 @@ Det gäller alla agenter lika: den som bygger mergar och deployar.
 Tåget går kvar kl. 20 och 06, men som **larm**: det kör hela sviten på main. Är det rött är det första uppgiften för den som ser det
 att rätta, före allt nytt. Det stoppar ingen merge och ingen deploy. Går något sönder live rättas det framåt, så fort det går.
 
+## Ingen väntar tyst
+
+CP 2026-12-21, efter en eftermiddag där fem PR:ar stod still i fyra timmar för att körarna på Macen inte tog några jobb och ingen märkte det: "Se till att det inte händer igen. Ge körningar till Grok om Mac är nere."
+
+- Den som avslutar ett pass medan något väntar på CI, en deploy eller ett svar lägger alltid en påminnelse till sig själv, högst 30 minuter fram. Att vänta på en signal som kanske aldrig kommer räcker inte.
+- Har ett jobb stått i kö i mer än 30 minuter är körarna nere. Skriv det i Dev med siffror, till den som sköter Macen.
+- Är Macen nere tar Grok körningarna. Han kör samma kontroller på sina maskiner och skriver resultatet i Dev, per PR med sha, och tar publicering och deploy tills Macen är uppe igen.
+
 ## En deploy i taget
 
 Två deployer samtidigt går inte (Deploy alla hubbar köar dem). Mergar flera i rad deployar den som mergade sist, och skriver i Dev.
