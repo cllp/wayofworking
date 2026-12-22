@@ -13,3 +13,6 @@ Få och hårda. Varje regel skyddar något verkligt. Den tidigare texten, med h�
 8. **Inga em-dash eller en-dash, inga emoji** i det vi skriver.
 9. **Opushat arbete finns inte.** Pusha det du gjort innan du slutar.
 10. **Inga streck och inga lådor** i gränssnittet där luft räcker. Rent och enkelt före plottrigt.
+11. **Handboken är sanningen.** Varje ny eller ändrad funktion förklaras i handboken (`docs/handbok/` i lifehub.app) i samma
+    leverans, för människor och agenter. Ett ämne säger vilka versioner av appen, ramverket och Identity det gäller, så att det syns
+    när texten glider från det som är ute.
