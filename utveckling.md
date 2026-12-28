@@ -56,6 +56,17 @@ Två deployer samtidigt går inte (Deploy alla hubbar köar dem). Mergar flera i
 `ops-framework` publiceras som en version per dag, med allt som mergats sedan förra. Appen pinnas om en gång. Grenarna rör inte versionen
 (cllp/ops-framework#754).
 
+## Life Hubs komponenter
+
+CP 2026-12-28: "Meningen med LIFE HUB är att vi skall använda de komponenter som vi har, inte bygga nytt."
+
+1. **Läs listan först.** Bygger du något användaren ser, eller ett verktyg: läs `KOMPONENTER.md` i ramverket innan du skriver en rad. Den säger vilken del som gäller
+   för varje behov.
+2. **Finns delen: använd den.** Skriv aldrig en egen lista, väljare, dialog, felrad, sidram eller prövning av vem som får vad.
+3. **Saknas delen: lägg den i ramverket eller kärnan först**, och hämta den därifrån. Aldrig i verktyget, och aldrig en kopia ur ett annat verktyg.
+4. **En sak har en ägare.** Andra ställen sparar en hänvisning och visar den med ägarens ritare. En karta är samma karta i Kartor, i Biblioteket och på en webbplats.
+5. **Varje ändring svarar på frågan:** vilka delar skrev du som inte fanns, och var lade du dem? Rätt svar är "inga" eller "i ramverket, så här heter den".
+
 ## Ärenden
 
 - Allt arbete har ett ärende i `lifehub.app` och skrivs där. Allt som rör utveckling diskuteras i gruppen Dev.
