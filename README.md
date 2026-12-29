@@ -46,6 +46,11 @@ Reglerna kopieras inte in i något repo (arbetsregel 2: en sanning per faktum). 
 3. **En kontroll när sessionen startar**, i reponas egna inställningar: finns inte reglerna på maskinen säger den det rakt ut, med kommandot
    som lägger in dem. Den går aldrig vidare tyst (arbetsregel 5).
 
+**I Life Hubs egna repon börjar samtalet i Life Hub** (CP 2026-12-29: "Oavsett var en agent väcks, om den ska jobba i Life Hub ska den läsa
+regler i Life Hub och processerna."). [`start.sh`](start.sh) hämtar gruppens regler, projektets process med stegens instruktioner och det som väntar
+på agenten, genom [`lifehub.py`](lifehub.py). Nyckeln läses ur `LIFEHUB_API_KEY`. Går Life Hub inte att nå säger utskriften det och varför, och
+filerna här gäller tills det går. En regel om utvecklingen av Life Hub ändras i Life Hub, inte här.
+
 **En pekare i text räcker inte ensam, och det är mätt.** bolag-ops hade en sådan pekare till ramverkets regler i `node_modules`, och
 ingen agent läste den: en agent läser instruktionsfilen i sitt eget repo och sitt eget minne av sig själv, inget annat. Därför är steg 1
 det som bär.

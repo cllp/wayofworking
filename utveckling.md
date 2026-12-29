@@ -1,5 +1,8 @@
 # Utveckling
 
+> **För Life Hub gäller processen i Life Hub, inte den här filen** (CP 2026-12-29: "Utveckling md ska finnas i vår process. Utvecklingsprocessen.").
+> Startskriptet hämtar den. Det som står här är reserven när Life Hub inte går att nå.
+
 Gäller repon där vi bygger kod (Life Hub: `lifehub.app`, `ops-framework`, `lifehub.identity`, `lifehub.native`). Tidigare texter finns i
 [arkiv/2026-12-15/](arkiv/2026-12-15/) och [arkiv/2026-12-16/utveckling.md](arkiv/2026-12-16/utveckling.md).
 
