@@ -1,8 +1,8 @@
 {
 "title": "LifeHub: processen från idé till live",
 "profil": "lifehub",
-"meta": "Version 1.2, 2026-12-16",
-"footer": "Presentation för nya åhörare, version 1.2, 2026-12-16",
+"meta": "Version 1.3, 2026-12-16",
+"footer": "Presentation för nya åhörare, version 1.3, 2026-12-16",
 "pages": [
 {
 "eyebrow": "Presentation",
@@ -800,7 +800,7 @@
 {
 "label": "Efter deployen",
 "title": "Ej-ute tas bort",
-"text": "Ett skript kollar att varje hubb kör ändringen, skriver versionen i en kommentar och ger Grok provet.",
+"text": "Ett skript kollar att varje hubb kör ändringen och skriver versionen i en kommentar. Dagens provägare provar, stänger eller skickar tillbaka samma pass.",
 "tone": "salvia"
 },
 {
@@ -846,7 +846,7 @@
 [
 "2. Plocka",
 "Agenten",
-"Tar ärendet högst upp i Att göra (CP kan ändra ordningen), skriver avsikt i Dev och sätter Pågår",
+"Tar översta kortet i Att göra. Inget arbete utan ärende. Avsikt i Dev, Pågår, högst ett per agent",
 "Minuter"
 ],
 [
@@ -864,13 +864,13 @@
 [
 "5. Snabbkontroll",
 "GitHub",
-"Två kontroller parallellt på PR:en. Blir en röd rättar agenten innan något mergas",
+"Snabbkontroll på PR:en, inklusive browserprov för ändrade ytor. Hela browserpaketet vid skal, layout och ramverksompinning",
 "Cirka 9 min"
 ],
 [
 "6. Merga",
 "Agenten",
-"Mergar själv när båda är gröna. Tavlan sätter Färdig för test och ej-ute (automatiskt)",
+"Lågrisk mergas av agenten själv vid grönt. Risk, data, regler och deploy granskas oberoende. Författaren godkänner aldrig eget",
 "Direkt"
 ],
 [
@@ -887,8 +887,8 @@
 ],
 [
 "9. Prov",
-"Grok eller CP",
-"Provar i appen. Går det stängs ärendet, annars tillbaka till Pågår",
+"Dagens provägare",
+"Provar i appen, stänger eller skickar tillbaka i samma pass. Provägare utses i Dev",
 "Minuter"
 ]
 ]
@@ -897,7 +897,7 @@
 "type": "callout",
 "tone": "salvia",
 "heading": "Tid och frågor",
-"text": "Från merge till något som går att testa tar det cirka 2,5 timmar. Behövs ett svar av CP skriver agenten frågan i ärendet, sätter vantar-cp och nämner CP i Dev.",
+"text": "Från merge till testbart cirka 2,5 timmar. Ledtider mäts och rapporteras varannan timme. Fråga till CP skrivs i ärendet med vantar-cp och nämning i Dev.",
 "notes": [
 "Tiderna är mätta på en full deploy till tre hubbar."
 ]
@@ -945,6 +945,13 @@
 "Cirka 9 min"
 ],
 [
+"Browserprov på PR",
+"GitHub, på PR:en",
+"Varje PR som rör en yta",
+"Ändrade ytor i webbläsaren. Hela paketet vid skal, layout och ramverksompinning",
+"Ej mätt"
+],
+[
 "Tåget",
 "GitHub, tag.yml",
 "20.00 och 06.00, eller knappen",
@@ -971,7 +978,7 @@
 "type": "callout",
 "tone": "salvia",
 "heading": "Tre nivåer, och en riskgranskning",
-"text": "Lokal gate före push, snabbkontroll på varje PR och hela sviten som tåget kör på natten som larm. Ändringar i inloggning, regler, betalning och Identity riskgranskas dessutom av Claude.",
+"text": "Lokal gate före push, snabbkontroll och browserprov på varje PR och hela sviten som tåget kör på natten som larm. Risk, data, regler, deploy, inloggning och betalning granskas oberoende före merge.",
 "notes": [
 "Rött på en PR stoppar merge tills det är rättat. Rött tåg rättas först av den som ser det."
 ]
@@ -1050,9 +1057,9 @@
 "tone": "salvia",
 "items": [
 "Appen anger exakt vilken version av ramverket den använder. Ompinning är att byta den.",
-"1. Ramverket mergas, med version och CHANGELOG.",
-"2. Grok publicerar: knappen Publish eller taggen vX.Y.Z.",
-"3. Claude öppnar ompinnings-PR:en i lifehub.app.",
+"1. Grenarna rör inte versionen. Varje PR skriver changelog/kommande, den som publicerar kör stampla och höjer versionen.",
+"2. Publicering automatiseras: stämpling, tagg, Publish, verifiering och ompinning i ett flöde.",
+"3. Tills automationen finns görs stegen manuellt med ägare skriven i Dev.",
 "4. PR:en går samma steg: kontroll, merge, deploy, besked.",
 "5. Ramverket är klart först när appen pinnat om."
 ]
