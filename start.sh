@@ -45,6 +45,33 @@ if [ -z "${WAYOFWORKING_LOKAL:-}" ]; then
 fi
 for f in "${FILER[@]}"; do [ -s "$KAT/$f" ] || stanna "$KAT/$f saknas efter hämtningen."; done
 
+# LIFE HUB ÄR HEMMET FÖR REGLERNA OCH PROCESSEN I VÅRA EGNA REPON (CP 2026-12-29, cllp/lifehub.app#1863): "Oavsett var en agent väcks, om den ska
+# jobba i Life Hub ska den läsa regler i Life Hub och processerna." lifehub.py säger 0 med texten, 3 när repot inte hör till Life Hub, och 1 med skälet
+# när Life Hub inte svarade. Då skrivs skälet ut, och reglerna härifrån gäller tills det går igen.
+if [ -f "$KAT/lifehub.py" ] && command -v python3 >/dev/null 2>&1; then
+  LIVET="$(python3 -I "$KAT/lifehub.py" 2>/dev/null)"; KOD=$?
+else
+  LIVET="python3 eller $KAT/lifehub.py saknas på maskinen."; KOD=1
+fi
+if [ "$KOD" -eq 0 ]; then
+  printf '%s\n' "$LIVET"
+  cat <<EOF
+
+────────────────────────────────────────────────────────────────────────
+Processen ovan ersätter $KAT/utveckling.md. Ritar du något: läs $KAT/rita.md först. Repots egna regler står i dess CLAUDE.md och gäller efter Life Hub.
+
+EOF
+  cat "$KAT/samarbete.md"
+  exit 0
+fi
+if [ "$KOD" -ne 3 ]; then
+  cat <<EOF
+LIFE HUB GICK INTE ATT LÄSA: ${LIVET:-okänt skäl}
+Säg det till CP i ditt första svar. Reglerna nedan gäller tills det går, och inget arbete börjar utan ett ärende.
+
+EOF
+fi
+
 cat <<EOF
 WAYOFWORKING: REGLERNA FÖR ALLT ARBETE ÅT CP, I ALLA REPON. LÄS INNAN DU GÖR NÅGOT.
 
