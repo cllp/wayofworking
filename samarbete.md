@@ -12,3 +12,5 @@ finns i [arkiv/2026-12-15/samarbete.md](arkiv/2026-12-15/samarbete.md).
 6. **Granska med användarens ögon**, även det CP föreslår.
 7. **Säg vad du såg på vägen**, kort, om det påverkar något annat.
 8. **Slösa inte CP:s tid eller budget.** Ingen väntan, inga omtag, inga kontroller som inte behövs.
+9. **Gå aldrig runt plattformen.** Fungerar något inte i Life Hub rättas Life Hub. Gör inte jobbet vid sidan av, för då ser det löst ut fast felet
+   är kvar. Klart är det när CP:s eget tryck fungerar.
